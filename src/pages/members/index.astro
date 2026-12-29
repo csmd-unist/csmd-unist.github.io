@@ -1,0 +1,151 @@
+---
+/** Members: professor, post-docs, students by program, alumni. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import AlumniTable from '../../components/members/AlumniTable.astro';
+import MemberCardList from '../../components/members/MemberCardList.astro';
+import MemberDialog from '../../components/members/MemberDialog.astro';
+import ProfessorIntro from '../../components/members/ProfessorIntro.astro';
+import SectionNav from '../../components/members/SectionNav.astro';
+import {
+  find_postdoc_period_text,
+  group_students,
+  list_former_postdocs,
+  list_former_students,
+} from '../../components/members/member_groups.ts';
+import {
+  describe_internship_periods,
+  list_internship_topics,
+  list_interns_newest_first,
+} from '../../components/members/internships.ts';
+import {
+  describe_degree_and_advising,
+  describe_graduation_year,
+  describe_period,
+} from '../../components/members/member_labels.ts';
+import { list_section_members } from '../../lib/member_sections.ts';
+import { MEMBER_SECTIONS } from '../../lib/navigation.ts';
+import { get_members } from '../../lib/site_data.ts';
+
+const [professor_section, postdoc_section, students_section, alumni_section] = MEMBER_SECTIONS;
+const members = await get_members();
+const professors = list_section_members(members, 'professor');
+const postdocs = list_section_members(members, 'postdoc');
+const student_groups = group_students(members);
+const alumni_groups = [
+  {
+    id: 'alumni-students',
+    title: 'Graduate students',
+    columns: ['Year', 'Degree', 'Current affiliation'],
+    rows: list_former_students(members).map((member) => ({
+      member,
+      cells: [describe_graduation_year(member.data), describe_degree_and_advising(member.data), member.data.current],
+    })),
+  },
+  {
+    id: 'alumni-postdocs',
+    title: 'Former post-docs',
+    columns: ['Period', 'Current affiliation'],
+    rows: list_former_postdocs(members).map((member) => ({
+      member,
+      cells: [find_postdoc_period_text(member.data) ?? describe_period(member.data), member.data.current],
+    })),
+  },
+  {
+    id: 'alumni-interns',
+    title: 'Former undergraduate interns',
+    columns: ['Period', 'Project'],
+    rows: list_interns_newest_first(members).map((member) => ({
+      member,
+      name: member.data.name_ko,
+      cells: [describe_internship_periods(member.data), list_internship_topics(member.data).join('; ')],
+    })),
+  },
+].filter(({ rows }) => rows.length > 0);
+---
+
+<BaseLayout title="Members" description="Professor, researchers, students and alumni of the CSMD Lab at UNIST">
+  <PageHeading title="Members" />
+  <div class="container page-body member-layout">
+    <SectionNav groups_by_section={{ students: student_groups, alumni: alumni_groups }} />
+    <div class="sections">
+      <section id={professor_section.id}>
+        <h2>{professor_section.title}</h2>
+        {professors.map((member) => <ProfessorIntro member={member} />)}
+      </section>
+      <section id={postdoc_section.id}>
+        <h2>{postdoc_section.title}</h2>
+        {postdocs.length > 0 ? <MemberCardList members={postdocs} /> : <p>There is no post-doctoral researcher at the moment.</p>}
+      </section>
+      <section id={students_section.id}>
+        <h2>{students_section.title}</h2>
+        {
+          student_groups.map((group) => (
+            <section id={group.id} class="group">
+              <h3>{group.title}</h3>
+              <MemberCardList members={group.members} />
+            </section>
+          ))
+        }
+      </section>
+      <section id={alumni_section.id}>
+        <h2>{alumni_section.title}</h2>
+        {
+          alumni_groups.map((group) => (
+            <section id={group.id} class="group">
+              <h3 id={`${group.id}-title`}>{group.title}</h3>
+              <AlumniTable labelled_by={`${group.id}-title`} columns={group.columns} rows={group.rows} />
+            </section>
+          ))
+        }
+      </section>
+    </div>
+  </div>
+  <MemberDialog members={members.filter(({ data }) => data.role !== 'professor')} />
+</BaseLayout>
+
+<style>
+  .member-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-top: var(--space-3);
+  }
+
+  .sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-section);
+  }
+
+  /* Room for the section list that stays on top. */
+  section {
+    scroll-margin-top: var(--touch-size);
+  }
+
+  h2 {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xlarge);
+  }
+
+  .group + .group {
+    margin-top: var(--space-7);
+  }
+
+  .group h3 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-large);
+  }
+
+  @media (min-width: 60rem) {
+    .member-layout {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-top: var(--space-7);
+    }
+
+    section {
+      scroll-margin-top: 0;
+    }
+  }
+</style>

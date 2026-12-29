@@ -1,0 +1,60 @@
+---
+/** Content of the detail panel. MemberDialog prints it inside a <template>. */
+import MarkNote from './MarkNote.astro';
+import MemberNews from './MemberNews.astro';
+import MemberPhoto from './MemberPhoto.astro';
+import PanelPublications from './PanelPublications.astro';
+import ProfileDetails from './ProfileDetails.astro';
+import ProfileSummary from './ProfileSummary.astro';
+import { get_display_name } from '../../lib/member_sections.ts';
+import { get_second_name, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+}
+
+const { member } = Astro.props;
+const { data, publications } = member;
+const name = get_display_name(data);
+const second_name = get_second_name(data);
+const journals = publications.filter((item) => item.data.type === 'journal');
+const conferences = publications.filter((item) => item.data.type === 'conference');
+---
+
+<div class="intro">
+  <MemberPhoto member={member} alt="" width={128} />
+  <div>
+    <h2 lang={get_text_lang(name)}>{name}</h2>
+    {second_name && <p lang="ko">{second_name}</p>}
+    <ProfileSummary member={member} />
+    <a class="page-link" href={`/members/${member.id}/`}>Open profile page</a>
+  </div>
+</div>
+<ProfileDetails member={member} heading="h3" />
+<MemberNews news={member.news} heading="h3" />
+{publications.length > 0 && <MarkNote publications={publications} />}
+<PanelPublications title="Journal papers" publications={journals} />
+<PanelPublications title="Conference papers" publications={conferences} />
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 30rem) {
+    .intro {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+  }
+</style>

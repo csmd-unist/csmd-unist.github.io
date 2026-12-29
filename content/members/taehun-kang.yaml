@@ -1,0 +1,20 @@
+id: taehun-kang
+name_en: Tae Hun Kang
+name_ko: 강태훈
+aliases: []
+role: alumni
+program: ms
+start: 2020-03
+end: 2022-02
+topics: []
+education:
+  - degree: MSc
+    year: 2022
+    title: Department of Mechanical Engineering
+    institution: UNIST
+  - degree: BSc
+    title: UNIST
+photo: taehun-kang.jpg
+links: []
+current: Semes Co.
+thesis: Efficient domain integration of enriched elements using the moment fitting method enhanced by neural network

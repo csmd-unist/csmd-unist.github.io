@@ -1,0 +1,4 @@
+name: LAMMPS
+category: Numerical libraries
+order: 9
+body: Molecular dynamics

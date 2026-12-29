@@ -1,0 +1,43 @@
+title: Design Optimization
+order: 3
+featured: true
+summary: "Development of new CAE-based design methods that create novel design solutions, e.g., topology optimization, data-driven generative design."
+body: |
+  ## Current research
+
+  We develop topology optimization methods for structures that deform largely, combine several materials, and have to be manufactured. The current work covers:
+
+  - Level-set topology optimization of multi-material structures with discrete adjoint sensitivities
+  - Topology optimization with the material point method for large-deformation and thermoelastic problems
+  - Design for additive manufacturing, considering overhang, anisotropy and material switching in the process
+  - Energy-absorbing cellular structures designed with Bayesian optimization
+
+  ## Multiphysics and multiscale structural design optimization
+
+  Multiscale and multiphysics topology optimization has a great potential in conceiving materials and structures that have intricate material layouts (multi-scale), and experiences coupled stimulus (multi-physics). To fully exploit such potential, we derive and incorporate the consistent sensitivity to topology optimization. We also discuss the fidelity of the complex model with regards to the widely used simplified model so to identify whether such an effort is actually of worth.
+
+  **Related works:**
+
+  - Chung, et al., Development of topology optimization considering nonlinear multiphysics, CMAME, 2020
+
+  ## Efficient analysis method considering discontinuities
+
+  **Related works:**
+
+  - Lee et al., An ANN-assisted efficient enriched finite element method via the selective enrichment of moment fitting, Eng. Comput., 2023
+
+  ## Development of scalable, interoperable topology optimization method
+
+  We thrust topology optimization methods to incorporate high-fidelity structural models and solve large-scale design problems. In-depth use of parallel computing, HPC, as well as usage of interoperable optimization tools, are under investigation for this aim.
+
+  **Related works:**
+
+  - Chung et al., Topology optimization in OpenMDAO, SMO, 2019
+  - Chung et al., Topology Optimization of 3D Nonlinear Thermoelastic Structure using a Level-set method, USNCCM 15, 2019.
+  - Discrete adjoint method for shape sensitivity calculation
+
+  ## More to come
+
+  - The multiphysics level set topology optimization
+  - The level-set topology optimization of structure experiencing large-scale thermoelastic loading
+  - 3D large-scale topology optimization considering finite elasticity

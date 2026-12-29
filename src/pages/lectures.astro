@@ -1,0 +1,77 @@
+---
+/** Lectures under the headings of the "group" field. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/common/PageHeading.astro';
+import RichText from '../components/common/RichText.astro';
+import ContentRow from '../components/pages/ContentRow.astro';
+import LinkList from '../components/pages/LinkList.astro';
+import { get_text_lang, group_by_label } from '../components/pages/page_helpers.ts';
+import { get_lectures } from '../lib/site_data.ts';
+import type { LectureData } from '../schemas/lectures.ts';
+
+const LEVEL_LABELS = { undergraduate: 'Undergraduate', graduate: 'Graduate' } as const;
+const groups = group_by_label(await get_lectures(), ({ data }) => data.group);
+
+function list_details(data: LectureData): string[] {
+  const levels = data.levels.map((level) => LEVEL_LABELS[level]).join(' and ');
+  return [data.code, levels, data.role].filter((value): value is string => Boolean(value));
+}
+---
+
+<BaseLayout title="Lectures">
+  <PageHeading title="Lectures" />
+  <div class="container page-body">
+    {
+      groups.map(({ label, items }) => (
+        <ContentRow title={label}>
+          <ul class="lectures" role="list">
+            {items.map(({ data }) => (
+              <li>
+                <div>
+                  <h3 lang={get_text_lang(data.title)}>{data.title}</h3>
+                  {data.title_ko && <p lang="ko">{data.title_ko}</p>}
+                  {list_details(data).length > 0 && <p class="details">{list_details(data).join(', ')}</p>}
+                </div>
+                {data.semesters.length > 0 && <p>{data.semesters.join(', ')}</p>}
+                <div class="more">
+                  {data.body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+                  <LinkList links={data.links} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </ContentRow>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .lectures > li + li {
+    margin-top: var(--space-5);
+  }
+
+  .details {
+    color: var(--gray);
+  }
+
+  .lectures :global(.prose) {
+    margin-top: var(--space-2);
+  }
+
+  .lectures :global(.prose ul) {
+    list-style: disc;
+  }
+
+  @media (min-width: 48rem) {
+    .lectures > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 13rem;
+      column-gap: var(--space-6);
+    }
+
+    .more {
+      grid-column: 1;
+    }
+  }
+</style>

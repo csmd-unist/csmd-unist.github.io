@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 35
+title: Atomistic investigation of pressure effects on sintering of bimetallic core-shell nanoparticles
+authors: [Juheon Kim, Hayoung Chung]
+corresponding: [Hayoung Chung]
+equal: []
+venue: Journal of Materials Science & Technology
+venue_abbr: J. Mater. Sci. Technol.
+year: 2024
+volume: 184
+pages: "64-74"
+doi: 10.1016/j.jmst.2023.10.018
+summary:
+abstract: >-
+  Pressure-assisted sintering (PAS) utilizing bimetallic core–shell nanoparticles (CS NPs) has garnered widespread attention for its ability to produce advanced components with excellent thermal and electrical conductivities, even at low temperatures. This study presents the ﬁrst investigation into the PAS of bimetallic CS NPs, using Ag-coated Cu material as a representative system, through all-atom molecular dynamics (MD) simulations. The study provides detailed insights into the atomic-scale processes and mechanisms that govern pressure-assisted sintering, elucidating the coalescence phenomena and revealing the signiﬁcant inﬂuence of external pressure. By comparing atomistic behaviors, such as diffusion, migration, and microstructure evolution, between PAS and thermal sintering, a deeper understanding of the underlying mechanisms is achieved. Furthermore, the results highlight the importance of considering microstructural characteristics in addition to void fraction assessment for accurately estimating mechanical properties. This study enhances our understanding of sintering methods and offers a new perspective on designing process conditions in the PAS process.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

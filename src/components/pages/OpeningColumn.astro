@@ -1,0 +1,93 @@
+---
+/** The recruiting text in one language: introduction, positions, how to apply. */
+import ProtectedEmail from '../common/ProtectedEmail.astro';
+import RichText from '../common/RichText.astro';
+import LinkList from './LinkList.astro';
+import MoreLink from './MoreLink.astro';
+
+export interface OpeningPosition {
+  title: string;
+  date?: string;
+  /** The date as this language writes it. */
+  date_label?: string;
+  is_open: boolean;
+  body?: string;
+  links: { label: string; url: string }[];
+}
+
+interface Props {
+  id: string;
+  lang?: 'ko';
+  body?: string;
+  positions: OpeningPosition[];
+  how_to_apply?: string;
+  email: string | null;
+  labels: { how_to_apply: string; closed: string; contact: string; show_email: string; other_language: string };
+  /** Element id of the same text in the other language. */
+  other_id: string;
+}
+
+const { id, lang, body, positions, how_to_apply, email, labels, other_id } = Astro.props;
+---
+
+<div class="opening-column" id={id} lang={lang}>
+  {body && <RichText source={body} lang={lang} />}
+  {
+    positions.map((position) => (
+      <section>
+        <h2>{position.title}</h2>
+        {(position.date || !position.is_open) && (
+          <p class="meta">
+            {position.date && <time datetime={position.date}>{position.date_label ?? position.date}</time>}
+            {!position.is_open && <strong>{labels.closed}</strong>}
+          </p>
+        )}
+        {position.body ? (
+          <RichText source={position.body} lang={lang} />
+        ) : (
+          <MoreLink href={`#${other_id}`}>{labels.other_language}</MoreLink>
+        )}
+        <LinkList links={position.links} />
+      </section>
+    ))
+  }
+  {
+    how_to_apply && (
+      <section>
+        <h2>{labels.how_to_apply}</h2>
+        <RichText source={how_to_apply} lang={lang} />
+        {/* Without a published address the contact page is the way to reach the lab. */}
+        <p>
+          {email ? <ProtectedEmail email={email} label={labels.show_email} /> : <MoreLink href="/contact/">{labels.contact}</MoreLink>}
+        </p>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .opening-column {
+    min-width: 0;
+  }
+
+  .opening-column > :global(* + *) {
+    margin-top: var(--space-7);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    margin-top: var(--space-1);
+    color: var(--gray);
+  }
+
+  section > :global(.prose) {
+    margin-top: var(--space-4);
+  }
+
+  /* Long notices have several parts, so their headings need more space above. */
+  .opening-column :global(.prose > * + h3) {
+    margin-top: var(--space-6);
+  }
+</style>

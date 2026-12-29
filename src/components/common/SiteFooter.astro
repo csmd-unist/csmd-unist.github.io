@@ -1,0 +1,55 @@
+---
+import { LAB_NAME, UNIVERSITY_NAME } from '../../lib/site_info.ts';
+---
+
+<footer class="site-footer">
+  <div class="container content">
+    <div>
+      <p class="lab-name">{LAB_NAME}</p>
+      <p>{UNIVERSITY_NAME}</p>
+    </div>
+    <ul role="list">
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/opening/">Opening</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+    padding-block: var(--space-6);
+  }
+
+  .lab-name {
+    font-weight: var(--weight-bold);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    color: var(--white);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  a:focus-visible {
+    outline-color: var(--accent);
+  }
+</style>

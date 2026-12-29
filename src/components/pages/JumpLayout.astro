@@ -1,0 +1,79 @@
+---
+/** A list of page sections that stays on the left. On narrow windows it lies above the content. */
+import type { MenuLink } from '../../lib/navigation.ts';
+
+interface Props {
+  /** Name of the list for screen readers. */
+  label: string;
+  links: MenuLink[];
+}
+
+const { label, links } = Astro.props;
+---
+
+<div class="jump-layout">
+  <nav aria-label={label}>
+    <ul role="list">
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="content"><slot /></div>
+</div>
+
+<style>
+  nav {
+    margin-bottom: var(--space-6);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .jump-layout {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      column-gap: var(--space-7);
+    }
+
+    nav {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+      align-self: start;
+      max-height: calc(100vh - var(--header-height) - var(--space-6));
+      margin-bottom: 0;
+      overflow-y: auto;
+    }
+
+    ul {
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+title: 대한 기계학회 CAE 및 응용역학 부문 학술대회 참석
+date: 2023-05-20
+categories: [conference]
+members: [youngtaek-oh, juheon-kim, byeonghyeon-goh, junhyeok-park, hayoung-chung]
+body: |
+  대한 기계학회 CAE 및 응용역학 부문 학술대회에 참석하여 다음의 주제로 발표를 진행하였습니다.
+
+  - 오영택, 정하영, “Bayesian Optimization of Geometrical Parameters in Voronoi Tessellation Structures for Enhanced Energy Absorption”
+  - 김주헌, 정하영, “Atomistic study of pressure effects in pressure-assisted sintering of bimetallic core–shell nanoparticles”
+  - 고병현, 정하영, “Multimaterial topology optimization for programmable structures undergoing large deformation using moving morphable components method”
+  - 박준혁, 정하영, “U-net을 이용한 다른 목적함수를 가진 위상최적화 형상 분류”
+
+  정하영 교수가 포항공대 이승철 교수님, 본교 오기승 박사님과 “강화학습과 최적설계”에 대한 Tutorial을 진행했습니다.
+links:
+  - label: "[CAE및응용역학] 강화학습과 최적설계 2 (YouTube)"
+    url: https://www.youtube.com/watch?v=_qRISNG6NLY
+images:
+  - file: 2023-05-ksme-cae.jpg
+    alt: "Eight people in front of the banner of the 2023 KSME CAE spring conference"

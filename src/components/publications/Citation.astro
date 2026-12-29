@@ -1,0 +1,21 @@
+---
+/**
+ * One reference as text. Member pages and publication lists both use it.
+ * Owner: ui-publications. The "pieces" prop is a fixed interface.
+ */
+import type { CitationPiece } from '../../lib/citation.ts';
+
+interface Props {
+  pieces: CitationPiece[];
+}
+
+const { pieces } = Astro.props;
+---
+
+<span class="citation">{
+  pieces.map((piece) => {
+    if (piece.kind === 'link') return <a href={piece.href}>{piece.text}</a>;
+    if (piece.kind === 'text') return piece.text;
+    return <>{piece.member_id ? <strong>{piece.text}</strong> : piece.text}{piece.marks}</>;
+  })
+}</span>

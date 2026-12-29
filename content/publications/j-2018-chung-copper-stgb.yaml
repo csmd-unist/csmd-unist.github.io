@@ -1,0 +1,19 @@
+type: journal
+scope: international
+number: 13
+title: A molecular dynamics study on the biased propagation of intergranular fracture found in copper STGB
+authors: [Hayoung Chung, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: Journal of Mechanical Science and Technology
+venue_abbr: J. Mech. Sci. Technol.
+year: 2018
+volume: 32
+pages: "5351-5361"
+doi: 10.1007/s12206-018-1034-7
+summary:
+abstract:
+abstract_source:
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

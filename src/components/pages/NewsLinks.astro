@@ -1,0 +1,61 @@
+---
+/** Dates and titles of news entries, linked to the news page. */
+import type { Entry } from '../../lib/site_data.ts';
+import { format_partial_date } from '../../lib/dates.ts';
+import type { NewsData } from '../../schemas/news.ts';
+import { get_text_lang, keep_hyphenated_words } from './page_helpers.ts';
+
+interface Props {
+  entries: Entry<NewsData>[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="news" role="list">
+  {
+    entries.map(({ id, data }) => (
+      <li>
+        <time datetime={data.date}>{format_partial_date(data.date)}</time>
+        <a href={`/news/#${id}`} lang={get_text_lang(data.title)}>
+          {keep_hyphenated_words(data.title)}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .news {
+    max-width: 50rem;
+  }
+
+  li + li {
+    margin-top: var(--space-3);
+  }
+
+  time {
+    display: block;
+    color: var(--gray);
+  }
+
+  a {
+    display: block;
+    min-height: var(--touch-size);
+    padding-block: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    /* The padding of the first link must not push the row below its heading. */
+    .news {
+      margin-top: calc(-1 * var(--space-2));
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      column-gap: var(--space-5);
+      align-items: baseline;
+    }
+  }
+</style>

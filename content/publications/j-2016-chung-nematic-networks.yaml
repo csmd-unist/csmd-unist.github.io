@@ -1,0 +1,33 @@
+type: journal
+scope: international
+number: 8
+title: "Nonlinear photomechanics of nematic networks: upscaling microscopic behaviour to macroscopic deformation"
+authors: [Hayoung Chung, Joonmyung Choi, Jung-Hoon Yun, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: Scientific Reports
+venue_abbr: Sci. Rep.
+year: 2016
+volume: 6
+pages: 20026
+doi: 10.1038/srep20026
+summary:
+abstract: >-
+  A liquid crystal network whose chromophores are functionalized by photochromic dye exhibits
+  light-induced mechanical behaviour. As a result, the micro-scaled thermotropic traits of the network
+  and the macroscopic phase behaviour are both influenced as light alternates the shape of the dyes.
+  In this paper, we present an analysis of this photomechanical behaviour based on the proposed
+  multiscale framework, which incorporates the molecular details of microstate evolution into a
+  continuum-based understanding. The effects of trans-to-cis photoisomerization driven by actinic
+  light irradiation are first examined using molecular dynamics simulations and are compared against
+  the predictions of the classical dilution model; this reveals certain characteristics of mesogenic
+  interaction upon isomerization, followed by changes in the polymeric structure. We then upscale the
+  thermotropic phase-related information with the aid of a nonlinear finite element analysis;
+  macroscopic deflection with respect to the wide ranges of temperature and actinic light intensity
+  are thereby examined, which reveals that the classical model underestimates the true deformation.
+  This work therefore provides measures for analysing photomechanics in general by bridging the gap
+  between the micro- and macro-scales.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

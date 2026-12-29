@@ -1,0 +1,35 @@
+---
+/** One news photo. A committed one is resized at build time, a local one has its own address. */
+import ContentFigure from './ContentFigure.astro';
+import type { NewsPhoto } from './news_photos.ts';
+
+interface Props {
+  photo: NewsPhoto;
+}
+
+const PHOTO_WIDTH = 480;
+const { photo } = Astro.props;
+---
+
+<div class="news-photo">
+  {
+    photo.kind === 'committed' ? (
+      <ContentFigure collection="news" image={photo.image} max_width={PHOTO_WIDTH} />
+    ) : (
+      <img src={photo.url} alt={photo.alt} loading="lazy" />
+    )
+  }
+</div>
+
+<style>
+  .news-photo {
+    max-width: 30rem;
+  }
+
+  .news-photo > img {
+    max-height: 24rem;
+    aspect-ratio: auto 4 / 3;
+    object-fit: contain;
+    object-position: left top;
+  }
+</style>

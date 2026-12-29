@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 25
+number_set: before-unist
+title: Multiscale mechanical modeling of photo-responsive polymer nanocomposites with intrinsic particle size effect
+authors: [최준명, 정하영, 신현성, 윤정훈, 조맹효]
+venue: 2017 Symposium on Multiscale & Multiphysics Mechanics(MMM’17), MMM
+year: 2017
+location: 울산과학기술원
+date: 2017-01
+topics: [multiscale-multiphysics-analysis]

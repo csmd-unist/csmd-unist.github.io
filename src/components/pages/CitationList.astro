@@ -1,0 +1,38 @@
+---
+/** References in the shared format, without numbers. */
+import Citation from '../publications/Citation.astro';
+import { format_citation_text } from '../../lib/citation.ts';
+import type { Publication } from '../../lib/site_data.ts';
+import { get_text_lang } from './page_helpers.ts';
+
+interface Props {
+  publications: Publication[];
+}
+
+const { publications } = Astro.props;
+---
+
+<ul class="citation-list" role="list">
+  {
+    publications.map(({ citation }) => (
+      <li lang={get_text_lang(format_citation_text(citation))}>
+        <Citation pieces={citation} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .citation-list {
+    max-width: 50rem;
+  }
+
+  li + li {
+    margin-top: var(--space-4);
+  }
+
+  /* A DOI address has no spaces and must break on a phone. */
+  li {
+    overflow-wrap: anywhere;
+  }
+</style>

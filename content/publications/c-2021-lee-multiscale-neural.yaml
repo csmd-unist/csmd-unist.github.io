@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 9
+title: Multiscale analysis and artificial neural network
+authors: [Semin Lee, Tae Hun Kang, Hayoung Chung]
+venue: 한국 멀티스케일 역학회
+year: 2021
+location: Gumi
+date: 2021-12
+topics: [scientific-machine-learning, multiscale-multiphysics-analysis]

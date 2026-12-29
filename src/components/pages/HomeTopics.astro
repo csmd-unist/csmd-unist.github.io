@@ -1,0 +1,80 @@
+---
+/** The featured research areas. Pictures appear only when every area has one. */
+import ContentFigure from './ContentFigure.astro';
+import { keep_hyphenated_words } from './page_helpers.ts';
+import type { Entry } from '../../lib/site_data.ts';
+import type { ResearchData } from '../../schemas/research.ts';
+
+interface Props {
+  topics: Entry<ResearchData>[];
+}
+
+const { topics } = Astro.props;
+const shows_images = topics.every(({ data }) => data.images.length > 0);
+---
+
+<ul class="topics" role="list">
+  {
+    topics.map(({ id, data }) => (
+      <li>
+        {shows_images && data.images[0] && (
+          <ContentFigure collection="research" image={data.images[0]} max_width={400} />
+        )}
+        <h3>
+          <a href={`/research/topics/#${id}`}>{keep_hyphenated_words(data.title)}</a>
+        </h3>
+        {data.summary && <p>{data.summary}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .topics {
+    display: grid;
+    gap: var(--space-6) var(--space-7);
+  }
+
+  h3 a {
+    display: block;
+    min-height: var(--touch-size);
+    padding-block: 0.6rem;
+    font-size: var(--text-large);
+    line-height: var(--leading-tight);
+  }
+
+  p {
+    max-width: var(--text-width);
+  }
+
+  .topics :global(img) {
+    max-height: 14rem;
+  }
+
+  @media (min-width: 48rem) {
+    .topics :global(figure) {
+      align-self: end;
+    }
+
+    .topics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--space-6);
+    }
+
+    /* Two-line and three-line titles start their text at the same height. */
+    li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    p {
+      grid-row: 3;
+    }
+
+    h3 {
+      grid-row: 2;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+/** Address, rooms, email and a map link. Rows without a value are left out. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/common/PageHeading.astro';
+import RichText from '../components/common/RichText.astro';
+import ProtectedEmail from '../components/common/ProtectedEmail.astro';
+import ActionLink from '../components/pages/ActionLink.astro';
+import ContentRow from '../components/pages/ContentRow.astro';
+import { get_contact_email, get_page } from '../lib/site_data.ts';
+
+const page = await get_page('contact');
+const email = await get_contact_email();
+const rooms = [
+  { label: 'Office', value: page?.office },
+  { label: 'Laboratory', value: page?.laboratory },
+].filter(({ value }) => value !== undefined);
+---
+
+<BaseLayout title="Contact">
+  <PageHeading title="Contact" />
+  <div class="container page-body">
+    {
+      page && (
+        <ContentRow title="Address">
+          <address>
+            {page.address.map((line) => (
+              <p>{line}</p>
+            ))}
+          </address>
+          {page.address_ko.length > 0 && (
+            <address lang="ko">
+              {page.address_ko.map((line) => (
+                <p>{line}</p>
+              ))}
+            </address>
+          )}
+          {page.map_url && (
+            <p class="map">
+              <ActionLink href={page.map_url}>View map</ActionLink>
+            </p>
+          )}
+        </ContentRow>
+      )
+    }
+    {
+      rooms.length > 0 && (
+        <ContentRow title="Location">
+          <dl>
+            {rooms.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </ContentRow>
+      )
+    }
+    {
+      email && (
+        <ContentRow title="Email">
+          <div class="email">
+            <ProtectedEmail email={email} />
+          </div>
+        </ContentRow>
+      )
+    }
+    {
+      page?.directions && (
+        <ContentRow title="Directions">
+          <RichText source={page.directions} />
+        </ContentRow>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  address,
+  dl {
+    font-size: var(--text-medium);
+    font-style: normal;
+  }
+
+  address + address {
+    margin-top: var(--space-4);
+  }
+
+  .map {
+    margin-top: var(--space-5);
+  }
+
+  dl > div {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  dt {
+    flex: 0 0 7rem;
+    color: var(--gray);
+  }
+
+  .email {
+    font-size: var(--text-medium);
+  }
+
+  @media (min-width: 60rem) {
+    /* The height of the link must not push it below the heading of the row. */
+    .email {
+      margin-top: calc(-1 * var(--space-2));
+    }
+  }
+</style>

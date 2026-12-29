@@ -1,0 +1,26 @@
+# Who has to approve a change. Takes effect with the branch rule
+# "Require review from Code Owners" on main.
+#
+# Students open pull requests and one person approves all of them.
+#
+# BEFORE USE: replace @CHANGE-ME-approver with the GitHub account of that person.
+# GitHub assigns no owner for an account that does not exist, so nothing is
+# protected until then. "npm run check:release" stops the deployment while a rule
+# below still has the placeholder.
+# More people later: write "@account1 @account2", or a visible team with write
+# access as "@csmd-unist/team". One approval from the listed owners is enough.
+#
+# The last matching line wins.
+
+# Everything, including files that are added later
+*                         @HayoungChung
+
+# Papers and talks that students add
+/content/publications/    @HayoungChung
+
+# Repeated below the line above, so that no later edit can loosen them by accident
+/.github/                 @HayoungChung
+/scripts/                 @HayoungChung
+/package.json             @HayoungChung
+/package-lock.json        @HayoungChung
+/.npmrc                   @HayoungChung

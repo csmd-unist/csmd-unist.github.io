@@ -1,0 +1,42 @@
+title: Multiscale and Multi-physics Analysis
+order: 2
+featured: true
+summary: "Multiscale and multi-physics analysis for non-traditional manufacturing processes, e.g., additive manufacturing process, advanced packaging."
+body: |
+  **Multiscale analysis of multifunctional materials**
+
+  ## FE modeling of the multifunctional structures
+
+  Simulation of the mechanical behaviors of multifunctional structures requires a thorough understanding of the materials and their interaction with the surrounding environment, not to mention the numerical method that solves the partial differential equations.
+
+  For example, when irradiated by UV light, smectic liquid crystal polymer exhibits nontrivial deformation, namely alternating bending direction with a single stimulus. To simulate the behavior, phase transition modeling based on Landau-de Gennes energy has cooperated with the constitutive model of smectic LCP.
+
+  **Related works:**
+
+  - Chung et al., Numerical study of light-induced phase behavior of smectic solids, PRE, 2017
+  - Chung et al., Finite element analysis of the optical-texture-mediated photoresponse in a nematic strip, Comp. Mech., 2017
+  - Chung et al., Light and thermal responses of liquid crystal network films: A finite element study, PRE, 2015.
+
+  ## Particle-based modeling
+
+  Particles and granular matters are widely observed in many engineering disciplines, e.g., nano-scaled structures and additive manufacturing. They have more differences than commonalities in terms of engineering, although their behaviors are largely governed by the same rule of physics. In this subject, we use large-scale particle simulations, including molecular dynamics simulations and discrete element methods, to investigate and facilitate their underlying physics.
+
+  By simulating uniaxial tensile simulation of a copper bicrystal of [100] rotation axis, nano-scaled inter/transgranular fracture has been investigated. It also revealed the directional anisotropy, presumably affecting nano-polycrystalline material strength.
+
+  **Related works:**
+
+  - Chung and Cho, A molecular dynamics study on the biased propagation of intergranular fracture found in copper STGB, JMST, 2018
+  - Choi, Chung, Yun, and Cho, Molecular Dynamics Study on the Photothermal Actuation of a Glassy Photoresponsive Polymer Reinforced with Gold Nanoparticles with Size Effect. ACS Applied Materials & Interfaces, 2016.
+  - Kim, Chung, and Cho, Anisotropic Hyperelastic Modeling for Face-Centered Cubic and Diamond Cubic Structures, CMAME, 2015
+
+  ## FEA-MD coupled multiscale analysis
+
+  To understand nonconventional bending phenomena exhibited by PRPN (Photo-Responsive Polymer Network), a phase-behavior simulation done by molecular dynamics simulation was incorporated within nonlinear shell finite element model.
+
+  **Related works:**
+
+  - Chung et al., Nonlinear photomechanics of nematic networks: upscaling microscopic behaviour to macroscopic deformation, Scientific Report, 2016
+
+  ## More to come
+
+  - Simulation of self-organizing behavior of liquid crystals

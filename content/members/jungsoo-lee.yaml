@@ -1,0 +1,22 @@
+# Co-advised student. The alumni page gives no end date and no degree program.
+id: jungsoo-lee
+name_en: Jungsoo Lee
+name_ko: 이정수
+aliases: []
+role: alumni
+program:
+start: 2021-08
+end:
+affiliation: MSE @ UNIST, under the primary supervision of Prof. Jae Sung Son
+topics:
+  - Design optimization of thermoelectric devices
+  - Topology optimization of Thermoelectric Generator (TEG)
+education: []
+employment:
+  - period: Oct 2025 to Mar 2026
+    title: Postdoctoral Researcher
+    institution: CSMD Lab, UNIST
+photo:
+links: []
+current: Leibniz Institute for Solid State and Materials Research (IFW Dresden), Postdoctoral Researcher
+thesis:

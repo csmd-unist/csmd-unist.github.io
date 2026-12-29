@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 23
+number_set: before-unist
+title: 광반응 자가변형 구조체의 빛 조사량 패터닝을 위한 위상최적화 해석
+authors: [박재성, 정하영, 조맹효]
+venue: CAE 및 응용역학부문, 대한기계학회
+year: 2016
+location: 제주 해비치
+date: 2016-04
+topics: [design-optimization]

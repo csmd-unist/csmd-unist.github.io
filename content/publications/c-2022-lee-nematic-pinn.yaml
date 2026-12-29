@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 14
+title: PINN을 이용한 네마틱 액정 배향 예측 기법
+authors: [이세민, 정하영]
+venue: 대한 기계학회 CAE 및 응용역학 부문
+year: 2022
+location: 벡스코, 부산
+date: 2022-05
+topics: [scientific-machine-learning]

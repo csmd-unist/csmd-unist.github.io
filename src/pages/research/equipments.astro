@@ -1,0 +1,56 @@
+---
+/** Equipment under the headings of the "category" field. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import RichText from '../../components/common/RichText.astro';
+import ContentFigure from '../../components/pages/ContentFigure.astro';
+import ContentRow from '../../components/pages/ContentRow.astro';
+import LinkList from '../../components/pages/LinkList.astro';
+import { get_text_lang, group_by_label } from '../../components/pages/page_helpers.ts';
+import { get_equipments } from '../../lib/site_data.ts';
+
+const groups = group_by_label(await get_equipments(), ({ data }) => data.category);
+---
+
+<BaseLayout title="Equipments">
+  <PageHeading title="Equipments" />
+  <div class="container page-body">
+    {
+      groups.map(({ label, items }) => (
+        <ContentRow title={label}>
+          <ul class="equipments" role="list">
+            {items.map(({ data }) => (
+              <li>
+                <h3>{data.name}</h3>
+                {data.model && <p>{data.model}</p>}
+                {data.quantity && data.quantity > 1 && <p>Quantity: {data.quantity}</p>}
+                {data.body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+                {data.images.map((image) => (
+                  <ContentFigure collection="equipments" image={image} max_width={480} />
+                ))}
+                <LinkList links={data.links} />
+              </li>
+            ))}
+          </ul>
+        </ContentRow>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .equipments {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .equipments :global(figure) {
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .equipments {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

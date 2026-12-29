@@ -1,0 +1,20 @@
+id: minki-jang
+name_en: Minki Jang
+name_ko: 장민기
+aliases: []
+role: alumni
+program: ms
+start: 2023-09
+end: 2025-08
+topics: []
+education:
+  - degree: MSc
+    year: 2025
+    title: Department of Mechanical Engineering
+    institution: UNIST
+  - degree: BSc
+    title: Sejong University
+photo: minki-jang.jpg
+links: []
+current: Hyundai Rotem Co.
+thesis: "A Parametric Study on Interfacial Bond Strength in Cu/SiCN Hybrid Bonding: A Multiscale Approach"

@@ -1,0 +1,32 @@
+type: journal
+scope: international
+number: 32
+title: "Recent Trends in Continuum Modeling of Liquid Crystal Networks: A Mini-Review"
+authors: [Sanghyeon Park, Youngtaek Oh, Jeseung Moon, Hayoung Chung]
+corresponding: [Hayoung Chung]
+equal: [Sanghyeon Park, Youngtaek Oh]
+venue: Polymers
+venue_abbr:
+year: 2023
+volume: 15
+pages: 1904
+doi: 10.3390/polym15081904
+summary:
+abstract: >-
+  This work aims to provide a comprehensive review of the continuum models of the phase behaviors of
+  liquid crystal networks (LCNs), novel materials with various engineering applications thanks to
+  their unique composition of polymer and liquid crystal. Two distinct behaviors are primarily
+  considered: soft elasticity and spontaneous deformation found in the material. First, we revisit
+  these characteristic phase behaviors, followed by an introduction of various constitutive models
+  with diverse techniques and fidelities in describing the phase behaviors. We also present finite
+  element models that predict these behaviors, emphasizing the importance of such models in predicting
+  the material’s behavior. By disseminating various models essential to understanding the underlying
+  physics of the behavior, we hope to help researchers and engineers harness the material’s full
+  potential. Finally, we discuss future research directions necessary to advance our understanding of
+  LCNs further and enable more sophisticated and precise control of their properties. Overall, this
+  review provides a comprehensive understanding of the state-of-the-art techniques and models used to
+  analyze the behavior of LCNs and their potential for various engineering applications.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

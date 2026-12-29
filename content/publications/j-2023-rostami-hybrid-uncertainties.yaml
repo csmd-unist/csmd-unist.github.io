@@ -1,0 +1,34 @@
+type: journal
+scope: international
+number: 31
+title: "Robust Topology Optimization of Continuum Structures under the Hybrid Uncertainties: A Comparative Study"
+authors: [Seyyed Ali Latifi Rostami, Muxi Li, Amin Kolahdooz, Hayoung Chung, Jian Zhang]
+family_names: [Latifi Rostami]
+corresponding: [Jian Zhang]
+equal: []
+venue: Periodica Polytechnica Civil Engineering
+venue_abbr: Period. Polytech. Civil Eng.
+year: 2023
+volume: 67
+pages: "637-645"
+doi: 10.3311/ppci.21562
+summary:
+abstract: >-
+  Due to the inevitable involvement of multisource uncertainties related to the load, material
+  property and geometry in practical engineering designs, robust topology optimization (RTO) has
+  recently attracted increasing attention to account for these uncertain effects. However, the
+  majority of the existing RTO works are concerned with single source uncertainty, and very few
+  studies have considered the multisource (hybrid) uncertainties simultaneously. To this end, a
+  comparative study on the hybrid uncertainties (HU), i.e., material-loading, geometric-loading,
+  material-geometric, and material-geometric-loading uncertainties, for RTO of continuum structures is
+  presented in this paper. A truncated Karhunen-Loeve expansion is adopted for uncertainty
+  representation and a sparse grid collocation method for uncertainty propagation of the objective
+  function and constraints. Effects of the various HU on the compliance and robust design are
+  comprehensively investigated and compared with the RTO models under individual component uncertainty
+  using two continuum benchmarks. An important observation from the results is that the hybrid
+  uncertainty model is a conservative state, and the resulting RTO designs tend towards those with
+  loading uncertainty only.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [design-optimization]

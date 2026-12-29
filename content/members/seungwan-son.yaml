@@ -1,0 +1,20 @@
+id: seungwan-son
+name_en: Seungwan Son
+name_ko: 손승완
+aliases: []
+role: student
+program: combined
+start: 2022-03
+end:
+topics:
+  - Large scale parallel topology optimization
+education:
+  - degree: BSc
+    year: 2022
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+email: tmddhks1966 [at] unist.ac.kr
+photo: seungwan-son.jpg
+links: []
+current:
+thesis:

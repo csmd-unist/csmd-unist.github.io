@@ -1,0 +1,10 @@
+type: conference
+scope: international
+number: 42
+title: Prediction of Static Equilibria of Landau Phase Transitions using PINN
+authors: [Semin Lee, Hayoung Chung]
+venue: COMPLAS 2025
+year: 2025
+location: Barcelona, Spain
+date: 2025-09-02/2025-09-05
+topics: [scientific-machine-learning]

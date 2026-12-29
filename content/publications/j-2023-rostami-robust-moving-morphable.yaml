@@ -1,0 +1,21 @@
+type: journal
+scope: international
+number: 33
+title: Robust topology optimization of continuum structures with smooth boundaries using moving morphable components
+authors: [Seyyed Ali Latifi Rostami, Amin Kolahdooz, Hayoung Chung, Maolin Shi, Jian Zhang]
+family_names: [Latifi Rostami]
+corresponding: [Jian Zhang]
+equal: []
+venue: Structural and Multidisciplinary Optimization
+venue_abbr: Struct. Multidisc. Optim.
+year: 2023
+volume: 66
+pages: 121
+doi: 10.1007/s00158-023-03580-2
+summary:
+abstract: >-
+  Topology optimization has been increasingly used in various industrial designs as a numerical tool to optimize the material layout of a structure. However, conventional topology optimization approaches implicitly describe the structural design and require additional post-processing to generate a manufacturable topology with smooth boundaries. To this end, this paper proposes a novel robust topology optimization approach to produce an optimized topology with smooth boundaries directly. A truncated Karhunen–Loeve expansion and a sparse grid collocation method are integrated with the explicit moving morphable components method for uncertainty representation and propagation, respectively. The performance of the proposed method is assessed on three numerical examples of continuum structures under loading and material uncertainties through comparison with several robust topology optimization approaches. Results show that the proposed method is superior to the benchmark methods in terms of the balance among robustness of the objective function, boundary smoothness, and computational efficiency.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [design-optimization]

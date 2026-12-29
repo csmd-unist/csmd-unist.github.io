@@ -1,0 +1,36 @@
+# Opens pull requests for new versions. Security updates also need the setting
+# "Dependabot security updates" of the repository.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    # A week of waiting, because a broken or malicious release is usually found by then.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only. See docs/DEPENDENCIES.md.
+      - dependency-name: typescript
+        versions: [">=7"]
+
+  # Updates the commit SHA and the version comment of each action.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,15 @@
+# The original site gives no English name. The id is a romanization.
+id: mireu-kim
+name_en:
+name_ko: 김미르
+aliases: []
+role: alumni
+program: undergraduate
+start: 2022-03
+end: 2022-08
+topics:
+  - Predict texture of liquid crystal with convolutional neural network
+education: []
+photo:
+links: []
+current:

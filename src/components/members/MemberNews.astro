@@ -1,0 +1,36 @@
+---
+/** News about one member. Entries after the first few are folded. */
+import FoldedContent from '../pages/FoldedContent.astro';
+import NewsLinks from '../pages/NewsLinks.astro';
+import type { Member } from '../../lib/site_data.ts';
+
+const VISIBLE_COUNT = 5;
+
+interface Props {
+  news: Member['news'];
+  heading: 'h2' | 'h3';
+}
+
+const { news, heading: Heading } = Astro.props;
+const folded = news.slice(VISIBLE_COUNT);
+---
+
+{
+  news.length > 0 && (
+    <section class="member-news">
+      <Heading>News</Heading>
+      <NewsLinks entries={news.slice(0, VISIBLE_COUNT)} />
+      {folded.length > 0 && (
+        <FoldedContent label={`${folded.length} more`}>
+          <NewsLinks entries={folded} />
+        </FoldedContent>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .member-news > :global(:is(h2, h3)) {
+    margin-bottom: var(--space-4);
+  }
+</style>

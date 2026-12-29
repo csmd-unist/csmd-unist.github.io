@@ -1,0 +1,89 @@
+---
+/** Research overview, the introduction of the lab in two languages, and the three subpages. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import RichText from '../../components/common/RichText.astro';
+import ContentFigure from '../../components/pages/ContentFigure.astro';
+import ContentRow from '../../components/pages/ContentRow.astro';
+import MoreLink from '../../components/pages/MoreLink.astro';
+import { keep_hyphenated_words } from '../../components/pages/page_helpers.ts';
+import { get_equipments, get_page, get_projects, get_research_topics } from '../../lib/site_data.ts';
+
+const page = await get_page('research');
+const home = await get_page('home');
+const topics = await get_research_topics();
+const project_count = (await get_projects()).length;
+const equipment_count = (await get_equipments()).length;
+---
+
+<BaseLayout title="Research">
+  <PageHeading title="Research" />
+  <div class="container page-body">
+    {
+      page && (
+        <ContentRow title="Overview">
+          <RichText source={page.body} />
+          {page.images.map((image) => (
+            <ContentFigure collection="pages" image={image} max_width={912} />
+          ))}
+        </ContentRow>
+      )
+    }
+    {
+      topics.length > 0 && (
+        <ContentRow title="Research topics">
+          <ul role="list">
+            {topics.map(({ id, data }) => (
+              <li>
+                <MoreLink href={`/research/topics/#${id}`}>{keep_hyphenated_words(data.title)}</MoreLink>
+              </li>
+            ))}
+          </ul>
+        </ContentRow>
+      )
+    }
+    {
+      (project_count > 0 || equipment_count > 0) && (
+        <ContentRow title="Projects and equipments">
+          <ul role="list">
+            {project_count > 0 && <li><MoreLink href="/research/projects/">Projects ({project_count})</MoreLink></li>}
+            {equipment_count > 0 && (
+              <li><MoreLink href="/research/equipments/">Equipments ({equipment_count})</MoreLink></li>
+            )}
+          </ul>
+        </ContentRow>
+      )
+    }
+    {
+      home?.intro && (
+        <ContentRow title="About the lab">
+          <RichText source={home.intro} />
+        </ContentRow>
+      )
+    }
+    {
+      home?.intro_ko && (
+        <ContentRow title="연구실 소개" lang="ko">
+          <RichText source={home.intro_ko} lang="ko" />
+        </ContentRow>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page-body :global(.prose + figure) {
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 60rem) {
+    /* The height of the first link must not push it below the heading of the row. */
+    ul {
+      margin-top: calc(-1 * var(--space-2));
+    }
+  }
+
+  li :global(a) {
+    font-size: var(--text-medium);
+  }
+</style>

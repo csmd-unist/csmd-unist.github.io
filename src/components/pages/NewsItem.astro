@@ -1,0 +1,123 @@
+---
+/** One news entry. Long texts and all photos are folded. */
+import type { NewsData } from '../../schemas/news.ts';
+import RichText from '../common/RichText.astro';
+import FoldedContent from './FoldedContent.astro';
+import LinkList from './LinkList.astro';
+import NewsPhoto from './NewsPhoto.astro';
+import { list_news_photos } from './news_photos.ts';
+import { get_text_lang, is_short_text, keep_hyphenated_words } from './page_helpers.ts';
+import { CATEGORY_LABELS } from './news_filter.ts';
+import { get_display_name } from '../../lib/member_sections.ts';
+import type { Member } from '../../lib/site_data.ts';
+import { format_partial_date } from '../../lib/dates.ts';
+
+interface Props {
+  id: string;
+  data: NewsData;
+  /** Ids of all news entries. */
+  all_ids: readonly string[];
+  /** Members tagged in the entry. */
+  members: readonly Member[];
+}
+
+const { id, data, all_ids, members } = Astro.props;
+const photos = list_news_photos(id, data, all_ids);
+const lang = get_text_lang(data.title);
+const date_text = format_partial_date(data.date);
+const shows_body = data.body !== undefined && is_short_text(data.body);
+const folds_body = data.body !== undefined && !shows_body;
+const text_label = photos.length > 0 ? 'Details and photos' : 'Details';
+const fold_label = folds_body ? text_label : photos.length > 0 && 'Photos';
+const names = members.flatMap((member) => [member.data.name_en, member.data.name_ko]).filter(Boolean).join(' ');
+---
+
+<article class="news-item" id={id} data-categories={data.categories.join(' ')} data-names={names}>
+  <p class="meta">
+    <time datetime={data.date}>{date_text}</time>
+    {data.categories.map((category) => <span class="category">{CATEGORY_LABELS[category]}</span>)}
+  </p>
+  <h3 lang={lang}>{keep_hyphenated_words(data.title)}</h3>
+  {data.body && shows_body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+  <LinkList links={data.links} />
+  {
+    members.length > 0 && (
+      <ul class="members" role="list" aria-label="Members">
+        {members.map((member) => {
+          const name = get_display_name(member.data);
+          return (
+            <li>
+              <a href={`/members/${member.id}/`} lang={get_text_lang(name)}>{name}</a>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {
+    fold_label && (
+      <FoldedContent label={fold_label} subject={data.title} date={date_text}>
+        {data.body && folds_body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+        {photos.length > 0 && (
+          <div class="photos">
+            {photos.map((photo) => (
+              <NewsPhoto photo={photo} />
+            ))}
+          </div>
+        )}
+      </FoldedContent>
+    )
+  }
+</article>
+
+<style>
+  .news-item + :global(.news-item) {
+    margin-top: var(--space-6);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    color: var(--gray);
+  }
+
+  .category {
+    padding-inline: var(--space-2);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--navy);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .members {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+  }
+
+  .members a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+  }
+
+  h3 {
+    max-width: var(--text-width);
+    margin-bottom: var(--space-1);
+  }
+
+  .news-item > :global(.prose) {
+    margin-top: var(--space-2);
+  }
+
+  .photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+</style>

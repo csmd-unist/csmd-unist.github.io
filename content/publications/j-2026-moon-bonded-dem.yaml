@@ -1,0 +1,20 @@
+type: journal
+scope: domestic
+number: 3
+title: 접합이산요소법 기반 적층제조공정 모사를 통한 출력물의 가상 물성 시험
+authors: [문제승, 정하영]
+corresponding: []
+equal: []
+venue: 대한기계학회 논문집 A
+venue_abbr:
+year: 2026
+volume: 50
+pages: "787-796"
+doi: 10.3795/ksme-a.2026.50.10.787
+summary:
+abstract: >-
+  본 연구는 접합이산요소법 기반으로 G-code를 통합하여 적층제조 공정 모사 및 출력물의 물성 분석을 위한 가상 시험 환경을 구축하였다. 적층제조는 설계 자유도가 높으나, 실험적 물성 분석은 막대한 시간과 비용이 소요된다. 기존 격자 기반의 수치해석 모델은 해상도의 한계로 인해 복잡한 툴패스(toolpath) 반영과 재료의 불연속적 거동 묘사에 제약이 있었다. 반면, 입자의 상호작용을 기반으로 하는 접합이산요소법은 격자 의존성 없이 입자 간 접합을 통해 고체의 파손 및 분리 거동을 정밀하게 모사할 수 있다. 본 연구에서는 이를 G-code와 연계하여 공정 전 과정을 수치적으로 재현하였으며, 가상 물성 시험을 통해 공정 변수가 최종 출력물의 기계적 특성에 미치는 영향을 규명하였다.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

@@ -1,0 +1,32 @@
+---
+/** Title block of every page except the home page. Holds the only <h1>. */
+interface Props {
+  title: string;
+  lead?: string;
+  /** Language of the title when it is not English. */
+  lang?: 'ko' | undefined;
+}
+
+const { title, lead, lang } = Astro.props;
+---
+
+<div class="page-heading">
+  <div class="container">
+    <h1 lang={lang}>{title}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+</div>
+
+<style>
+  .page-heading {
+    padding-block: var(--space-7) var(--space-6);
+    background: var(--surface);
+  }
+
+  p {
+    max-width: var(--text-width);
+    margin-top: var(--space-3);
+    color: var(--gray);
+    font-size: var(--text-medium);
+  }
+</style>

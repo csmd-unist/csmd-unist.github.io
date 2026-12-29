@@ -1,0 +1,41 @@
+---
+/** Projects, ongoing first, then finished. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import ContentRow from '../../components/pages/ContentRow.astro';
+import ProjectItem from '../../components/pages/ProjectItem.astro';
+import { get_projects } from '../../lib/site_data.ts';
+import { PROJECT_STATUSES } from '../../schemas/projects.ts';
+
+const STATUS_LABELS = { ongoing: 'Ongoing', finished: 'Finished' } as const;
+const projects = await get_projects();
+const groups = PROJECT_STATUSES.map((status) => ({
+  label: STATUS_LABELS[status],
+  items: projects.filter(({ data }) => data.status === status),
+})).filter(({ items }) => items.length > 0);
+---
+
+<BaseLayout title="Projects">
+  <PageHeading title="Projects" />
+  <div class="container page-body">
+    {
+      groups.map(({ label, items }) => (
+        <ContentRow title={label}>
+          <ul role="list">
+            {items.map(({ data }) => (
+              <li>
+                <ProjectItem data={data} />
+              </li>
+            ))}
+          </ul>
+        </ContentRow>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  li + li {
+    margin-top: var(--space-6);
+  }
+</style>

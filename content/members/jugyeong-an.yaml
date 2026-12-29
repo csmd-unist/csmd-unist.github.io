@@ -1,0 +1,21 @@
+id: jugyeong-an
+name_en: Jugyeong An
+name_ko: 안주경
+aliases: []
+role: student
+program: combined
+start: 2026-09
+end:
+topics: []
+education:
+  - degree: BSc
+    title: Pukyong National University
+internship:
+  - start: 2026-03
+    end: 2026-08
+    topics: []
+email: jugyeong1016 [at] unist.ac.kr
+photo: jugyeong-an.jpg
+links: []
+current:
+thesis:

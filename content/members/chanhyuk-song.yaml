@@ -1,0 +1,22 @@
+id: chanhyuk-song
+name_en: Chanhyuk Song
+name_ko: 송찬혁
+aliases: []
+role: alumni
+program: ms
+start: 2024-03
+end: 2026-02
+topics: []
+education:
+  - degree: MSc
+    year: 2026
+    title: Department of Mechanical Engineering
+    institution: UNIST
+  - degree: BSc
+    year: 2024
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+photo: chanhyuk-song.jpg
+links: []
+current: Samsung SDI Co.
+thesis: Mechanical and structural analysis simulation of Lithium-Ion Battery electrodes based on inhomogeneous binder distribution

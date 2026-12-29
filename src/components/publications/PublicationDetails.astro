@@ -1,0 +1,111 @@
+---
+/** Content of an opened entry: figure, summary, abstract, DOI. */
+import { Image } from 'astro:assets';
+import { build_doi_link } from '../../lib/links.ts';
+import { contains_hangul } from '../../lib/names.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  publication: Publication;
+}
+
+const FIGURE_WIDTHS = [360, 720, 960];
+const FIGURE_SOURCE_LABELS = { self: null, 'CC BY': 'CC BY', permission: 'Used with permission' } as const;
+
+const { data, figure } = Astro.props.publication;
+const figure_label = data.figure_source ? FIGURE_SOURCE_LABELS[data.figure_source] : null;
+const figure_note = [data.figure_credit, figure_label].filter(Boolean).join(', ');
+
+function get_language(value: string): 'ko' | undefined {
+  return contains_hangul(value) ? 'ko' : undefined;
+}
+---
+
+<div class="details">
+  {
+    figure && (
+      <figure>
+        <Image
+          src={figure}
+          alt={data.figure_alt ?? ''}
+          widths={FIGURE_WIDTHS.filter((width) => width < figure.width).concat(Math.min(figure.width, 1200))}
+          sizes="(min-width: 60rem) 28rem, 90vw"
+        />
+        {figure_note && <figcaption>{figure_note}</figcaption>}
+      </figure>
+    )
+  }
+  <div class="text">
+    {data.summary && <p lang={get_language(data.summary)}>{data.summary}</p>}
+    {
+      data.abstract && (
+        <div>
+          <p class="label">Abstract</p>
+          <p class="abstract" lang={get_language(data.abstract)}>{data.abstract}</p>
+        </div>
+      )
+    }
+    {
+      (data.doi || data.links.length > 0) && (
+        <div class="actions">
+          {data.doi && <a class="action-link" href={build_doi_link(data.doi)}>DOI: {data.doi}</a>}
+          {data.links.map(({ label, url }) => <a class="action-link" href={url}>{label}</a>)}
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .details {
+    display: grid;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+    padding: var(--space-5);
+    background: var(--surface);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    min-width: 0;
+    max-width: var(--text-width);
+  }
+
+  .label {
+    color: var(--navy);
+    font-weight: var(--weight-bold);
+  }
+
+  .abstract {
+    white-space: pre-line;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-small);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--touch-size);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 60rem) {
+    .details:has(figure) {
+      grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    }
+  }
+</style>

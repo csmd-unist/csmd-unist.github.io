@@ -1,0 +1,68 @@
+---
+/** Research topics with their figures and the papers that name them. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import RichText from '../../components/common/RichText.astro';
+import ContentFigure from '../../components/pages/ContentFigure.astro';
+import JumpLayout from '../../components/pages/JumpLayout.astro';
+import LinkList from '../../components/pages/LinkList.astro';
+import RelatedPublications from '../../components/pages/RelatedPublications.astro';
+import { get_text_lang, keep_hyphenated_words } from '../../components/pages/page_helpers.ts';
+import { get_publications_by_topic, get_research_topics } from '../../lib/site_data.ts';
+
+const topics = await Promise.all(
+  (await get_research_topics()).map(async ({ id, data }) => ({
+    id,
+    data,
+    publications: await get_publications_by_topic(id),
+  })),
+);
+const links = topics.map(({ id, data }) => ({ label: keep_hyphenated_words(data.title), href: `#${id}` }));
+---
+
+<BaseLayout title="Research Topics">
+  <PageHeading title="Research Topics" />
+  <div class="container page-body">
+    <JumpLayout label="Topics" links={links}>
+      {
+        topics.map(({ id, data, publications }) => (
+          <section id={id}>
+            <h2>{keep_hyphenated_words(data.title)}</h2>
+            {data.summary && <p class="summary">{data.summary}</p>}
+            {data.images.map((image) => (
+              <ContentFigure collection="research" image={image} max_width={880} />
+            ))}
+            {data.body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+            <LinkList links={data.links} />
+            <RelatedPublications publications={publications} />
+          </section>
+        ))
+      }
+    </JumpLayout>
+  </div>
+</BaseLayout>
+
+<style>
+  section + section {
+    margin-top: var(--space-section);
+  }
+
+  h2 {
+    font-size: var(--text-xlarge);
+  }
+
+  .summary {
+    max-width: var(--text-width);
+    margin-top: var(--space-3);
+    font-size: var(--text-medium);
+  }
+
+  section > :global(figure),
+  section > :global(.prose) {
+    margin-top: var(--space-5);
+  }
+
+  section :global(.prose > * + h3) {
+    margin-top: var(--space-6);
+  }
+</style>

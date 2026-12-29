@@ -1,0 +1,121 @@
+---
+/** Page of one member, with an address that can be written in a CV. */
+import type { InferGetStaticPropsType } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import MarkNote from '../../components/members/MarkNote.astro';
+import MemberNews from '../../components/members/MemberNews.astro';
+import MemberPhoto from '../../components/members/MemberPhoto.astro';
+import ProfileDetails from '../../components/members/ProfileDetails.astro';
+import ProfileSummary from '../../components/members/ProfileSummary.astro';
+import PublicationItems from '../../components/members/PublicationItems.astro';
+import { describe_status, get_second_name, get_text_lang } from '../../components/members/member_labels.ts';
+import { get_display_name } from '../../lib/member_sections.ts';
+import { belongs_to_group, PUBLICATION_GROUPS } from '../../lib/publications.ts';
+import { get_members } from '../../lib/site_data.ts';
+
+export async function getStaticPaths() {
+  const members = await get_members();
+  return members.map((member) => ({ params: { id: member.id }, props: { member } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { member } = Astro.props;
+const { data, publications } = member;
+const name = get_display_name(data);
+const second_name = get_second_name(data);
+const publication_groups = PUBLICATION_GROUPS.map((group) => ({
+  ...group,
+  publications: publications.filter((item) => belongs_to_group(item.data, group)),
+})).filter((group) => group.publications.length > 0);
+---
+
+<BaseLayout title={name} description={`${name}, ${describe_status(data)}, CSMD Lab, UNIST`}>
+  <PageHeading title={name} lang={get_text_lang(name)} />
+  <div class="container page-body">
+    <div class="profile">
+      <div class="side">
+        <MemberPhoto member={member} alt={`Portrait of ${name}`} width={224} is_first_view />
+        <div>
+          {second_name && <p lang="ko">{second_name}</p>}
+          <ProfileSummary member={member} />
+        </div>
+      </div>
+      <ProfileDetails member={member} heading="h2" />
+    </div>
+    <div class="news">
+      <MemberNews news={member.news} heading="h2" />
+    </div>
+    {
+      publications.length > 0 && (
+        <div class="publications">
+          <MarkNote publications={publications} />
+          {publication_groups.map((group) => (
+            <section>
+              <h2>{group.title}</h2>
+              <ul role="list">
+                <PublicationItems publications={group.publications} />
+              </ul>
+            </section>
+          ))}
+        </div>
+      )
+    }
+    <a class="back-link" href="/members/">All members</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .publications {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-7);
+  }
+
+  .news:not(:empty) {
+    margin-top: var(--space-7);
+  }
+
+  h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 48rem) {
+    .profile {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+
+    .side {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+type: conference
+scope: domestic
+number: 41
+title: Implementation of large-scale topology optimization based on FEniCSx considering parallelization scalability
+authors: [손승완, 정하영]
+venue: 한국멀티스케일학회
+year: 2023
+location: 소노캄, 여수
+date: 2023-12
+presentation: poster
+award: 우수포스터발표상
+topics: [design-optimization]

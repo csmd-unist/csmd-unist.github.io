@@ -1,0 +1,39 @@
+---
+/** Education or employment entries, one block each. */
+import { get_text_lang } from './member_labels.ts';
+import type { MemberData } from '../../schemas/members.ts';
+
+interface Props {
+  entries: MemberData['education'];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="history" role="list">
+  {
+    entries.map(({ period, title, institution, detail }) => (
+      <li>
+        {period && <p class="period">{period}</p>}
+        <p class="title" lang={get_text_lang(title)}>{title}</p>
+        {institution && <p lang={get_text_lang(institution)}>{institution}</p>}
+        {detail && <p lang={get_text_lang(detail)}>{detail}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .history {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .period {
+    color: var(--gray);
+  }
+
+  .title {
+    font-weight: var(--weight-medium);
+  }
+</style>

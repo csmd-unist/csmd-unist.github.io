@@ -1,0 +1,30 @@
+---
+/** Link that looks like a button. The colours of the navy band are set by the parent. */
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="action-link" href={href}><slot /></a>
+
+<style>
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius);
+    background: var(--action-background, var(--navy));
+    color: var(--action-color, var(--white));
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .action-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+</style>

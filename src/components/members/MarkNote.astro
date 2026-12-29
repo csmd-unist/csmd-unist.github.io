@@ -1,0 +1,24 @@
+---
+/** Explains the bold names and the author marks that occur in the given list. */
+import { CORRESPONDING_MARK, EQUAL_MARK } from '../../lib/citation.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  publications: readonly Publication[];
+}
+
+const { publications } = Astro.props;
+const notes = [
+  'Bold: lab members',
+  ...(publications.some(({ data }) => data.corresponding.length > 0) ? [`${CORRESPONDING_MARK} corresponding author`] : []),
+  ...(publications.some(({ data }) => data.equal.length > 0) ? [`${EQUAL_MARK} equal contribution`] : []),
+];
+---
+
+<p class="mark-note">{notes.join(', ')}</p>
+
+<style>
+  .mark-note {
+    color: var(--gray);
+  }
+</style>

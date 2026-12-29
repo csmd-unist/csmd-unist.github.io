@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 52
+title: Molecular dynamics study of grain size effects on interfacial voids in Cu-Cu diffusion bonding
+authors: [Junhyeok Park, Juheon Kim, Minki Jang, Byungjo Kim, Hayoung Chung]
+corresponding: [Byungjo Kim, Hayoung Chung]
+equal: []
+venue: Applied Surface Science
+venue_abbr: Appl. Surf. Sci.
+year: 2025
+volume: 720
+pages: 165145
+doi: 10.1016/j.apsusc.2025.165145
+summary:
+abstract: >-
+  Cu–Cu diffusion bonding is considered a promising advanced packaging approach due to its potential to reduce the chip thickness significantly. However, the formation of interfacial voids during Cu–Cu diffusion bonding can degrade electrical performance and impair overall device reliability. In this study, we employed molecular dynamics simulations to investigate mechanisms of interfacial void formation in Cu–Cu diffusion bonding. Also, the influence of grain size on changes in interfacial voids throughout the overall bonding process was analyzed at the atomic scale. Cu bilayer models incorporating experimentally informed surface roughness were constructed, and grain size effects were investigated by comparing polycrystalline structures with different grain sizes. Volumes of void and atomic displacements were observed during the bonding process, indicating grain size effects on interfacial voids with temperature variations. The underlying mechanisms were further interpreted at the atomic scale by analyzing contributions from grain boundary diffusion and plastic deformation. By elucidating the effects of grain size on interfacial void formation, this study provides insights for a deeper understanding of Cu–Cu diffusion bonding and supports microstructural engineering strategies aimed at minimizing interfacial voids.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

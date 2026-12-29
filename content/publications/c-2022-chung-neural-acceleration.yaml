@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 17
+title: 인공 신경망을 이용한 전산 해석 가속화
+authors: [정하영]
+venue: 대한기계학회 인공지능 여름학교
+year: 2022
+location: 경북대학교 글로벌플라자, 대구
+date: 2022-08
+topics: [scientific-machine-learning]

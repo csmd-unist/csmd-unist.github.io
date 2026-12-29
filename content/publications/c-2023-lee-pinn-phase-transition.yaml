@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 28
+title: 액정의 상전이 거동을 예측하기 위한 PINN 개선법 제안
+authors: [이세민, 정하영]
+venue: 한국전산구조공학회 정기학술대회
+year: 2023
+location: 디오션리조트, 여수
+date: 2023-04
+topics: [scientific-machine-learning]

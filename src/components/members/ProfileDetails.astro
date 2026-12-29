@@ -1,0 +1,123 @@
+---
+/** Everything about a member except the publications. Used by the panel and the page. */
+import ProtectedEmail from '../common/ProtectedEmail.astro';
+import RichText from '../common/RichText.astro';
+import EducationList from './EducationList.astro';
+import HistoryList from './HistoryList.astro';
+import TextList from './TextList.astro';
+import { describe_internship_periods, list_internship_topics } from './internships.ts';
+import { get_text_lang } from './member_labels.ts';
+import { get_display_name } from '../../lib/member_sections.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+  heading: 'h2' | 'h3';
+}
+
+const { member, heading: Heading } = Astro.props;
+const { data, email } = member;
+const internship_topics = data.internship.length > 0 ? list_internship_topics(data) : [];
+const text_blocks = [
+  { title: 'Current affiliation', text: data.current },
+  { title: 'Thesis', text: data.thesis },
+].filter((block): block is { title: string; text: string } => block.text !== undefined);
+const has_contact = email !== null || data.links.length > 0;
+---
+
+<div class="details">
+  {data.bio && <RichText source={data.bio} />}
+  {
+    data.topics.length > 0 && (
+      <section>
+        <Heading>Research topics</Heading>
+        <TextList items={data.topics} />
+      </section>
+    )
+  }
+  {
+    text_blocks.map(({ title, text }) => (
+      <section>
+        <Heading>{title}</Heading>
+        <p lang={get_text_lang(text)}>{text}</p>
+      </section>
+    ))
+  }
+  {
+    data.education.length > 0 && (
+      <section>
+        <Heading>Education</Heading>
+        <EducationList entries={data.education} />
+      </section>
+    )
+  }
+  {
+    data.employment.length > 0 && (
+      <section>
+        <Heading>Employment</Heading>
+        <HistoryList entries={data.employment} />
+      </section>
+    )
+  }
+  {
+    data.internship.length > 0 && (
+      <section>
+        <Heading>Undergraduate internship in this lab</Heading>
+        <p class="period">{describe_internship_periods(data)}</p>
+        {internship_topics.length > 0 && <TextList items={internship_topics} />}
+      </section>
+    )
+  }
+  {
+    data.service.length > 0 && (
+      <section>
+        <Heading>Professional service</Heading>
+        <TextList items={data.service} />
+      </section>
+    )
+  }
+  {
+    has_contact && (
+      <section>
+        <Heading>Contact and links</Heading>
+        {email && <ProtectedEmail email={email} owner={get_display_name(data)} />}
+        {data.links.map(({ label, url }) => (
+          <a class="contact-link" href={url}>
+            {label}
+          </a>
+        ))}
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .details {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+    max-width: var(--text-width);
+  }
+
+  .details:empty {
+    display: none;
+  }
+
+  section > :global(:is(h2, h3)) {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-medium);
+  }
+
+  .period {
+    color: var(--gray);
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: var(--touch-size);
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+/** List items with one reference each. The parent provides the <ul>. */
+import Citation from '../publications/Citation.astro';
+import { format_citation_text } from '../../lib/citation.ts';
+import { get_text_lang } from './member_labels.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  publications: readonly Publication[];
+}
+
+const { publications } = Astro.props;
+---
+
+{
+  publications.map(({ citation }) => (
+    <li lang={get_text_lang(format_citation_text(citation))}>
+      <Citation pieces={citation} />
+    </li>
+  ))
+}

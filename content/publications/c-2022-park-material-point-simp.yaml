@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 13
+title: Material Point Method와 SIMP 기법을 이용한 위상최적설계
+authors: [박상현, 정하영]
+venue: 대한 기계학회 CAE 및 응용역학 부문
+year: 2022
+location: 벡스코, 부산
+date: 2022-05
+topics: [design-optimization]

@@ -1,0 +1,21 @@
+id: taehee-lee
+name_en: Taehee Lee
+name_ko: 이태희
+aliases: []
+role: student
+program: combined
+start: 2026-09
+end:
+topics: []
+education:
+  - degree: BSc
+    title: Hongik University
+internship:
+  - start: 2026-03
+    end: 2026-08
+    topics: []
+email: taehee99 [at] unist.ac.kr
+photo: taehee-lee.jpg
+links: []
+current:
+thesis:

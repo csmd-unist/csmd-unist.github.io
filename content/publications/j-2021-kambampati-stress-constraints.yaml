@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 17
+title: A discrete adjoint based level set topology optimization method for stress constraints
+authors: [Sandilya Kambampati, Hayoung Chung, H. Alicia Kim]
+corresponding: [H. Alicia Kim]
+equal: []
+venue: Computer Methods in Applied Mechanics and Engineering
+venue_abbr: Comput. Methods Appl. Mech. Engrg.
+year: 2021
+volume: 377
+pages: 113563
+doi: 10.1016/j.cma.2020.113563
+summary:
+abstract: >-
+  This paper proposes a new methodology for computing boundary sensitivities in level set topology optimization using the discrete adjoint method. The adjoint equations are constructed using the discretized governing field equations. The objective function is differentiated with respect to the boundary point movement for computing boundary sensitivities using the discrete adjoint equations. For this purpose, we present a novel approach where we perturb the boundary implicitly by locally modifying the level set function around a given boundary point. These local perturbations are combined with the derivatives of the objective function with respect to the volume fractions of individual elements to compute boundary sensitivities. This enables the circumvention of smoothing or interpolation methods typically used in level set topology optimization to compute sensitivities; and improves the accuracy of the sensitivities and the convergence characteristics. We demonstrate the effectiveness of our method in the context of stress minimization and stress constrained topology optimization problems for orthogonal bracket design under multiple load cases.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [design-optimization]

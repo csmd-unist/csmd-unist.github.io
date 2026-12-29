@@ -1,0 +1,134 @@
+/* Reset and defaults of plain elements, plus a few shared layout classes. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word;
+  /* Korean breaks at spaces only, also inside text that is not marked as Korean. */
+  word-break: keep-all;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--navy);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xlarge);
+}
+
+h2 {
+  font-size: var(--text-large);
+}
+
+h3 {
+  font-size: var(--text-medium);
+  line-height: var(--leading-snug);
+}
+
+a {
+  color: var(--navy-mid);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  padding-left: 1.25em;
+}
+
+/* A list without bullets. The explicit role keeps it a list in Safari. */
+ul[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy-mid);
+  outline-offset: 2px;
+}
+
+/* Centred column with side gutters. */
+.container {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Standard vertical space around the content of a page. */
+.page-body {
+  padding-block: var(--space-6) var(--space-section);
+}
+
+/* Reading width for running text. */
+.prose {
+  max-width: var(--text-width);
+}
+
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

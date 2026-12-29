@@ -1,0 +1,83 @@
+---
+/** One group of the original menu, divided by numbering and year. */
+import PublicationItem from './PublicationItem.astro';
+import type { PublicationSection } from './publication_list.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  section: PublicationSection<Publication>;
+}
+
+const { group, count, parts } = Astro.props.section;
+---
+
+<section id={group.id} data-group data-type={group.type} data-scope={group.scope}>
+  <h2>{group.title} <span class="count" data-group-count>{count}</span></h2>
+  {
+    parts.map(({ set, years }) => {
+      const YearHeading = set ? 'h4' : 'h3';
+      return (
+        <div class="part" data-part>
+          {set && <h3 class="set-title">{set.title}</h3>}
+          {years.map(({ year, items }) => (
+            <div class="year" data-year={year} data-count={items.length}>
+              <YearHeading class="year-title">{year}</YearHeading>
+              <ul role="list">
+                {items.map((publication) => (
+                  <PublicationItem publication={publication} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    })
+  }
+</section>
+
+<style>
+  section {
+    margin-top: var(--space-7);
+  }
+
+  .count {
+    margin-left: var(--space-2);
+    color: var(--gray);
+    font-weight: var(--weight-regular);
+  }
+
+  .part {
+    margin-top: var(--space-5);
+  }
+
+  .set-title {
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-5);
+  }
+
+  .year + .year {
+    margin-top: var(--space-5);
+  }
+
+  .year-title {
+    padding-top: var(--space-3);
+    font-size: var(--text-medium);
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 60rem) {
+    .year {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+    }
+
+    .year[hidden] {
+      display: none;
+    }
+
+    /* Same baseline as the first reference. */
+    .year-title {
+      font-size: var(--text-base);
+    }
+  }
+</style>

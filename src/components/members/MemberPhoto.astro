@@ -1,0 +1,45 @@
+---
+/** Portrait, or the initials when there is no photo. The parent sets the width. */
+import { Image } from 'astro:assets';
+import { get_initials, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+  /** Empty when the name stands next to the photo. */
+  alt: string;
+  /** Largest width on the page, in CSS pixels. */
+  width: number;
+  is_first_view?: boolean;
+}
+
+const { member, alt, width, is_first_view = false } = Astro.props;
+const { photo } = member;
+const initials = get_initials(member.data);
+const loading = is_first_view ? 'eager' : 'lazy';
+---
+
+<div class="photo">
+  {photo?.kind === 'committed' && <Image src={photo.image} alt={alt} width={width} densities={[1, 2]} loading={loading} />}
+  {photo?.kind === 'local' && <img src={photo.url} alt={alt} loading={loading} />}
+  {!photo && <span aria-hidden="true" lang={get_text_lang(initials)}>{initials}</span>}
+</div>
+
+<style>
+  .photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--navy);
+    font-size: var(--text-xlarge);
+    font-weight: var(--weight-medium);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

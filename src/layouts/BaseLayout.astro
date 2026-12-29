@@ -1,0 +1,80 @@
+---
+/** Shell of every page: head, skip link, header, main, footer. */
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SiteFooter from '../components/common/SiteFooter.astro';
+import SiteHeader from '../components/common/SiteHeader.astro';
+import { LAB_NAME, LAB_SHORT_NAME } from '../lib/site_info.ts';
+
+interface Props {
+  /** Page name. The home page leaves it out. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = `${LAB_NAME}, UNIST` } = Astro.props;
+const document_title = title ? `${title} | ${LAB_SHORT_NAME}` : `${LAB_NAME} | UNIST`;
+const canonical_url = new URL(Astro.url.pathname, Astro.site);
+
+/*
+ * Everything comes from this site, so no hash or 'unsafe-inline' is needed.
+ * Browsers ignore frame-ancestors in a meta tag; it would need an HTTP header.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "connect-src 'none'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {/* The dev server injects inline code, so the policy applies to builds only. */}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{document_title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical_url} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader current_path={Astro.url.pathname} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    padding: var(--space-3) var(--space-4);
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(-110%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

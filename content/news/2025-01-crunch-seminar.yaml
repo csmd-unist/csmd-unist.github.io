@@ -1,0 +1,12 @@
+title: "Invited talk in CRUNCH Seminar (Brown Univ, G. Karniadakis)"
+date: 2025-01-25
+categories: [seminar]
+members: [hayoung-chung, semin-lee]
+body: |
+  브라운대학교 응용수학과 정기 세미나(CRUNCH Seminar)에서 정하영 교수님과 이세민 박사 과정이 G. Karniadakis 교수님의 초청으로 “Action PINN: Prediction of Static Equilibria of Landau Phase Transitions”에 대한 주제로 초청 강연을 진행하였습니다.
+links:
+  - label: "PINNs for Prediction of Static Equilibria of Phase Transitions, Jan 24, 2025 (YouTube)"
+    url: https://www.youtube.com/watch?v=pJTLhuxoUeg
+images:
+  - file: 2025-01-crunch-seminar.jpg
+    alt: "Title slide of the online CRUNCH seminar on Action-PINN"

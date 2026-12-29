@@ -1,0 +1,4 @@
+name: "GPU cluster #1"
+category: Computer clusters
+order: 2
+body: RTX 4090 24GB x 4

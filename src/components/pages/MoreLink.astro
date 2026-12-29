@@ -1,0 +1,23 @@
+---
+/** Standalone link to a full list, with a touch area of 44 px. */
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="more-link" href={href}><slot /></a>
+
+<style>
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    font-weight: var(--weight-medium);
+  }
+
+  :global(ul) + .more-link {
+    margin-top: var(--space-3);
+  }
+</style>

@@ -1,0 +1,26 @@
+id: semin-lee
+name_en: Semin Lee
+name_ko: 이세민
+aliases: []
+role: student
+program: combined
+start: 2021-03
+end:
+topics:
+  - AI-assisted multifidelity topology optimization methods
+  - Surrogate modeling using physics-informed neural network
+education:
+  - degree: BSc
+    year: 2021
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+internship:
+  - start: 2020-06
+    end: 2020-12
+    topics:
+      - Research survey of topology optimization methods using ML
+email: dltpals0618 [at] unist.ac.kr
+photo: semin-lee.jpg
+links: []
+current:
+thesis:

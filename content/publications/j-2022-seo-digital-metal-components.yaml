@@ -1,0 +1,44 @@
+type: journal
+scope: international
+number: 23
+title: Laser powder bed fusion for AI assisted digital metal components
+authors:
+  - Eunhyeok Seo
+  - Hyokyung Sung
+  - Hongryoung Jeon
+  - Hayeol Kim
+  - Taekyeong Kim
+  - Sangeun Park
+  - Min Sik Lee
+  - Seung Ki Moon
+  - Jung Gi Kim
+  - Hayoung Chung
+  - Seong-Kyum Choi
+  - Ji-Hun Yu
+  - Kyung Tae Kim
+  - Seong Jin Park
+  - Namhun Kim
+  - Im Doo Jung
+corresponding: []
+equal: []
+venue: Virtual and Physical Prototyping
+venue_abbr: Virtual Phys. Prototyp.
+year: 2022
+volume: 17
+pages: "806-820"
+doi: 10.1080/17452759.2022.2068804
+summary:
+abstract: >-
+  This paper proposes a novel method to impart intelligence to metal parts using additive
+  manufacturing. A sensor-embedded metal bracket is prototyped via a metal powder bed fusion process
+  to recognise partial screw loosening or total screw missing or identify the source of vibration with
+  the assistance of artificial intelligence (AI). The digital metal bracket can recognise subtle
+  changes in the screw fixation state with 90% accuracy and identify unknown sources of vibration with
+  84% accuracy. The von Mises stress distribution in the prototyped metal bracket is evaluated using a
+  finite element analysis, which is learned by AI to match the real-time deformation analysis of the
+  metal bracket in augmented reality. The proposed prototype can contribute to hyper-connectivity for
+  developing next-generation metal-based mechanical components.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: []

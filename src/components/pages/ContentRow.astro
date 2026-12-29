@@ -1,0 +1,55 @@
+---
+/** A section with its heading in the left column and the content on the right. */
+import { split_trailing_parenthesis } from './page_helpers.ts';
+
+interface Props {
+  title: string;
+  id?: string;
+  lang?: 'ko';
+}
+
+const { title, id, lang } = Astro.props;
+const [name, parenthesis] = split_trailing_parenthesis(title);
+---
+
+<section class="content-row" id={id}>
+  <div class="heading">
+    <h2 lang={lang}><span class="part">{name}</span>{parenthesis && <Fragment> <span class="part">{parenthesis}</span></Fragment>}</h2>
+    <slot name="aside" />
+  </div>
+  <div class="content"><slot /></div>
+</section>
+
+<style>
+  .content-row + :global(.content-row) {
+    margin-top: var(--space-section);
+  }
+
+  .heading {
+    margin-bottom: var(--space-5);
+  }
+
+  /* The line breaks between the name and the parenthesis first. */
+  .part {
+    display: inline-block;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .content-row {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      column-gap: var(--space-7);
+    }
+
+    .heading {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+      align-self: start;
+      margin-bottom: 0;
+    }
+  }
+</style>

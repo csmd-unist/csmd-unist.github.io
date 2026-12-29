@@ -1,0 +1,28 @@
+type: journal
+scope: international
+number: 21
+title: Selective Laser Melting Process for Sensor Embedding into SUS316L with Heat Dissipative Inner Cavity Design
+authors:
+  - Min Sik Lee
+  - Hayeol Kim
+  - Young Tak Koo
+  - Ji-Hun Yu
+  - Hayoung Chung
+  - Namhun Kim
+  - Hyokyung Sung
+  - Im Doo Jung
+corresponding: [Hyokyung Sung, Im Doo Jung]
+equal: []
+venue: Metals and Materials International
+venue_abbr: Met. Mater. Int.
+year: 2021
+volume: 28
+pages: "297-305"
+doi: 10.1007/s12540-021-01106-3
+summary:
+abstract: >-
+  Artificial intelligence and Internet of Things (IoT) technology, which are the core of the 4th industrial revolution, can resolve many problems that optimization of production times in the manufacturing process and reduction of materials required etc. In order to utilize the 4th industrial revolution technology, real-time monitoring technology of metal parts is essential, so technology for embedding sensors and IC chips into parts is essential. Using metal 3d printing technology, it is possible to embed IC chips into metal parts, which was impossible because of the existing high-temperature metal manufacturing process of casting or forging. Here we introduce a novel new method for sensor embedding into SUS316L by hemisphere design to avoid direct laser exposure onto sensors during selective laser melting process. Thermal and microstructural analysis was carried out to characterize the property of inner hemisphere for safe thermal couple embedding into SUS316L.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: []

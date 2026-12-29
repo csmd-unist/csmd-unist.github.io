@@ -1,0 +1,16 @@
+---
+/** Prints the inline pieces of src/lib/rich_text.ts. Astro escapes every value. */
+import type { InlinePiece } from '../../lib/rich_text.ts';
+
+interface Props {
+  pieces: InlinePiece[];
+}
+
+const { pieces } = Astro.props;
+---{
+  pieces.map((piece) => {
+    if (piece.kind === 'strong') return <strong>{piece.text}</strong>;
+    if (piece.kind === 'link') return <a href={piece.href}>{piece.text}</a>;
+    return piece.text;
+  })
+}

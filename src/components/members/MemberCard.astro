@@ -1,0 +1,100 @@
+---
+/**
+ * Card of a current member. The link leads to the member's page; MemberDialog
+ * catches the click and shows the detail panel instead.
+ */
+import MemberPhoto from './MemberPhoto.astro';
+import { get_display_name } from '../../lib/member_sections.ts';
+import { describe_period, describe_status, get_second_name, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+}
+
+const { member } = Astro.props;
+const { data } = member;
+const name = get_display_name(data);
+const second_name = get_second_name(data);
+const [topic] = data.topics;
+const period = describe_period(data);
+---
+
+<li class="card">
+  <MemberPhoto member={member} alt="" width={128} />
+  <div class="text">
+    <p class="names">
+      <a href={`/members/${member.id}/`} lang={get_text_lang(name)} data-member-link={member.id}>{name}</a>
+      {second_name && <span lang="ko">{second_name}</span>}
+    </p>
+    <p>{describe_status(data)}</p>
+    {data.affiliation && <p lang={get_text_lang(data.affiliation)}>{data.affiliation}</p>}
+    {period && <p>{period}</p>}
+    {topic && <p class="topic" lang={get_text_lang(topic)}>{topic}</p>}
+  </div>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    background: var(--white);
+  }
+
+  @media (min-width: 75rem) {
+    .card {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .text {
+    color: var(--gray);
+    overflow-wrap: anywhere;
+  }
+
+  .names {
+    color: var(--ink);
+  }
+
+  .names span {
+    display: inline-block;
+  }
+
+  a {
+    margin-right: var(--space-2);
+    color: var(--navy);
+    font-size: var(--text-medium);
+    font-weight: var(--weight-bold);
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+  }
+
+  /* The whole card is the target of the link. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover a {
+    text-decoration-color: currentcolor;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible::after {
+    outline: 3px solid var(--navy-mid);
+    outline-offset: 4px;
+  }
+
+  .topic {
+    margin-block: var(--space-1);
+    color: var(--ink);
+  }
+</style>

@@ -1,0 +1,38 @@
+type: journal
+scope: international
+number: 9
+title: Molecular Dynamics Study on the Photothermal Actuation of a Glassy Photoresponsive Polymer Reinforced with Gold Nanoparticles with Size Effect
+authors: [Joonmyung Choi, Hayoung Chung, Jung-Hoon Yun, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: ACS Applied Materials & Interfaces
+venue_abbr: ACS Appl. Mater. Interfaces
+year: 2016
+volume: 8
+pages: "24008-24024"
+doi: 10.1021/acsami.6b04818
+summary:
+abstract: >-
+  We investigated the optical and thermal actuation behavior of densely cross-linked photoresponsive
+  polymer (PRP) and polymer nanocomposites containing gold nanoparticles (PRP/Au) using all-atom
+  molecular dynamics (MD) simulations. The modeled molecular structures contain a large number of
+  photoreactive mesogens with linear orientation. Flexible side chains are interconnected through
+  covalent bonds under periodic boundary conditions. A switchable dihedral potential was applied on a
+  diazene moiety to describe the photochemical trans-to-cis isomerization. To quantify the
+  photoinduced molecular reorientation and its effect on the macroscopic actuation of the neat PRP and
+  PRP/Au materials, we characterized the photostrain and other material properties including elastic
+  stiffness and thermal stability according to the photoisomerization ratio of the reactive groups. We
+  particularly examined the effect of nanoparticle size on the photothermal actuation by varying the
+  diameter of the nanofiller (10-20 Å) under the same volume fraction of 1.62%. The results indicated
+  that the insertion of the gold nanoparticles enlarges the photostrain of the material while
+  enhancing its mechanical stiffness and thermal stability. When the diameter of the nanoparticle
+  reaches a size similar to or smaller than the length of the mesogen, the interfacial energy between
+  the nanofiller and the surrounding polymer matrix does not significantly affect the alignment of the
+  mesogens, but rather the adsorption energy at the interface generates a stable interphase layer.
+  Hence, these improvements were more effective as the size of the gold nanoparticle decreased. The
+  present findings suggest a wider analysis of the nanofiller-reinforced PRP composites and could be a
+  guide for the mechanical design of the PRP actuator system.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

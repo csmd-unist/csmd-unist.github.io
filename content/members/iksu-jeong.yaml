@@ -1,0 +1,17 @@
+# Co-advised student. The alumni page gives no end date and no degree program.
+id: iksu-jeong
+name_en: Iksu Jeong
+name_ko: 정익수
+aliases: []
+role: alumni
+program:
+start: 2022-03
+end:
+affiliation: SNU, under the primary supervision of Prof. Do-Nyun Kim
+topics:
+  - System ID and virtual material modeling using PINN
+education: []
+photo:
+links: []
+current:
+thesis:

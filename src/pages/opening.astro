@@ -1,0 +1,93 @@
+---
+/** Recruiting text in English and Korean, side by side on wide windows. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/common/PageHeading.astro';
+import OpeningColumn from '../components/pages/OpeningColumn.astro';
+import { format_partial_date } from '../lib/dates.ts';
+import { get_contact_email, get_page } from '../lib/site_data.ts';
+
+const page = await get_page('opening');
+const email = await get_contact_email();
+// Open positions first. The order of the file is kept otherwise.
+const positions = (page?.positions ?? [])
+  .toSorted((left, right) => Number(right.is_open) - Number(left.is_open))
+  .map((position) => ({ ...position, date_label: position.date && format_partial_date(position.date) }));
+const korean_positions = positions.map((position) => ({
+  ...position,
+  title: position.title_ko ?? position.title,
+  body: position.body_ko,
+  date_label: position.date,
+}));
+const has_korean = Boolean(page?.body_ko || page?.how_to_apply_ko || positions.some(({ body_ko }) => body_ko));
+const ENGLISH_LABELS = {
+  how_to_apply: 'How to apply',
+  closed: 'Closed',
+  contact: 'Contact page',
+  show_email: 'Show email',
+  other_language: 'The details are written in Korean.',
+};
+const KOREAN_LABELS = {
+  how_to_apply: '지원 방법',
+  closed: '마감',
+  contact: '연락처 페이지',
+  show_email: '이메일 보기',
+  other_language: '자세한 내용은 영문 안내에 있습니다.',
+};
+---
+
+<BaseLayout title="Opening">
+  <PageHeading title="Opening" />
+  <div class="container page-body">
+    {has_korean && <p class="switch"><a href="#korean" lang="ko">국문 안내</a></p>}
+    <div class:list={['columns', has_korean && 'bilingual']}>
+      <OpeningColumn
+        id="english"
+        body={page?.body}
+        positions={positions}
+        how_to_apply={page?.how_to_apply}
+        email={email}
+        labels={ENGLISH_LABELS}
+        other_id="korean"
+      />
+      {
+        has_korean && (
+          <OpeningColumn
+            id="korean"
+            lang="ko"
+            body={page?.body_ko}
+            positions={korean_positions}
+            how_to_apply={page?.how_to_apply_ko}
+            email={email}
+            labels={KOREAN_LABELS}
+            other_id="english"
+          />
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .switch a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    margin-bottom: var(--space-4);
+    font-weight: var(--weight-medium);
+  }
+
+  .bilingual {
+    display: grid;
+    gap: var(--space-section) var(--space-7);
+  }
+
+  @media (min-width: 60rem) {
+    .switch {
+      display: none;
+    }
+
+    .bilingual {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

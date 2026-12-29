@@ -1,0 +1,25 @@
+---
+/** Shown by GitHub Pages for an unknown address. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/common/PageHeading.astro';
+import { MENU_ITEMS } from '../lib/navigation.ts';
+---
+
+<BaseLayout title="Page not found">
+  <PageHeading title="Page not found" lead="This address does not exist. The page may have moved to another menu." />
+  <div class="container page-body">
+    <ul role="list">
+      {MENU_ITEMS.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    font-size: var(--text-medium);
+  }
+</style>

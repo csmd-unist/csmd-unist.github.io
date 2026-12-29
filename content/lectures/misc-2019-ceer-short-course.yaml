@@ -1,0 +1,8 @@
+title: CEER Short course
+group: MISC.
+role: Instructor
+semesters: ["2019, May 15-17"]
+order: 18
+body: |
+  - Lecture on the level-set topology optimization
+  - OpenLSTO demonstration

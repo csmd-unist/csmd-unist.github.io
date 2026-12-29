@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 35
+title: 병렬화 확장성을 고려한 FEniCSx 기반 다자유도 위상 최적 설계 구현
+authors: [손승완, 신승헌, 정하영]
+venue: 대한기계학회 추계 학술대회
+year: 2023
+location: 송도컨벤시아, 인천
+date: 2023-11
+topics: [design-optimization]

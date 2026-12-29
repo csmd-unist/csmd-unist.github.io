@@ -1,0 +1,128 @@
+---
+/** First screen of the site: name, one sentence, one figure, two buttons. */
+import ActionLink from './ActionLink.astro';
+import ContentFigure from './ContentFigure.astro';
+import { WIDE_IMAGE_RATIO } from './page_helpers.ts';
+import { get_content_image } from '../../lib/content_images.ts';
+import { LAB_NAME } from '../../lib/site_info.ts';
+import type { PageDataOf } from '../../schemas/pages.ts';
+
+interface Props {
+  tagline?: string;
+  image?: PageDataOf<'home'>['image'];
+}
+
+const { tagline, image } = Astro.props;
+const source = image && get_content_image('pages', image.file);
+const is_wide = source !== undefined && source.width / source.height >= WIDE_IMAGE_RATIO;
+---
+
+<div class:list={['hero', image && (is_wide ? 'with-wide-figure' : 'with-side-figure')]}>
+  <div class="band">
+    <div class="container">
+      <h1>{LAB_NAME}</h1>
+      <div class="introduction">
+        {tagline && <p>{tagline}</p>}
+        <div class="actions">
+          <ActionLink href="/research/">Research</ActionLink>
+          <ActionLink href="/opening/">Opening</ActionLink>
+        </div>
+      </div>
+    </div>
+  </div>
+  {image && (
+    <div class="figure container">
+      <ContentFigure collection="pages" image={image} max_width={is_wide ? 1200 : 640} is_first_screen />
+    </div>
+  )}
+</div>
+
+<style>
+  .band {
+    --action-background: var(--white);
+    --action-color: var(--navy);
+
+    padding-block: var(--space-7);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  h1 {
+    max-width: 18em;
+    color: var(--white);
+    font-size: var(--text-display);
+    letter-spacing: -0.02em;
+  }
+
+  .introduction {
+    margin-top: var(--space-5);
+  }
+
+  p {
+    max-width: 36rem;
+    font-size: var(--text-medium);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .actions :global(a:focus-visible) {
+    outline-color: var(--accent);
+  }
+
+  .actions :global(a:last-child) {
+    --action-background: var(--navy-mid);
+    --action-color: var(--white);
+  }
+
+  .figure {
+    padding-top: var(--space-6);
+  }
+
+  /* Without a figure the band alone fills the first screen comfortably. */
+  .hero:not(.with-wide-figure, .with-side-figure) .band {
+    padding-block: var(--space-section);
+  }
+
+  @media (min-width: 60rem) {
+    /* Name on the left, sentence and buttons on the right, figure below. */
+    .hero:not(.with-side-figure) .band > .container {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-7);
+      align-items: end;
+    }
+
+    .hero:not(.with-side-figure) .introduction {
+      margin-top: 0;
+    }
+
+    /* A squarish figure takes the right half instead. */
+    .with-side-figure {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .with-side-figure .band {
+      display: flex;
+      align-items: center;
+    }
+
+    .with-side-figure .band > .container {
+      max-width: calc(var(--page-width) / 2 + var(--page-gutter));
+      margin-right: 0;
+    }
+
+    .with-side-figure .figure {
+      display: flex;
+      align-items: center;
+      max-width: calc(var(--page-width) / 2 + var(--page-gutter));
+      margin-left: 0;
+      padding-block: var(--space-6);
+    }
+  }
+</style>

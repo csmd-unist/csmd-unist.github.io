@@ -1,0 +1,51 @@
+---
+/** News by year, with a category filter, a search and a list of years to jump to. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import JumpLayout from '../../components/pages/JumpLayout.astro';
+import NewsFilter from '../../components/pages/NewsFilter.astro';
+import NewsItem from '../../components/pages/NewsItem.astro';
+import { group_by_year } from '../../components/pages/page_helpers.ts';
+import { get_members, get_news } from '../../lib/site_data.ts';
+
+const [news, members] = await Promise.all([get_news(), get_members()]);
+const members_by_id = new Map(members.map((member) => [member.id, member]));
+const all_ids = news.map(({ id }) => id);
+const years = group_by_year(news);
+const links = years.map(({ label }) => ({ label, href: `#year-${label}` }));
+---
+
+<BaseLayout title="News">
+  <PageHeading title="News" />
+  <div class="container page-body">
+    <JumpLayout label="Years" links={links}>
+      <NewsFilter total={news.length} />
+      {
+        years.map(({ label, items }) => (
+          <section id={`year-${label}`} data-news-year>
+            <h2>{label}</h2>
+            {items.map(({ id, data }) => (
+              <NewsItem
+                id={id}
+                data={data}
+                all_ids={all_ids}
+                members={data.members.flatMap((member_id) => members_by_id.get(member_id) ?? [])}
+              />
+            ))}
+          </section>
+        ))
+      }
+    </JumpLayout>
+  </div>
+</BaseLayout>
+
+<style>
+  section:not([hidden]) ~ section {
+    margin-top: var(--space-section);
+  }
+
+  h2 {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xlarge);
+  }
+</style>

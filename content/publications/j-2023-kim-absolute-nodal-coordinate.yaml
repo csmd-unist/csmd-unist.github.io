@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 34
+title: Absolute nodal coordinate formulation – Multilevel finite element framework for the nonlinear multi-scale multibody dynamic analysis of composite structures
+authors: [Hyunil Kim, Haeseong Cho, Iksu Jeong, Hayoung Chung, Maenghyo Cho, SangJoon Shin]
+corresponding: [Maenghyo Cho]
+equal: []
+venue: Computers & Structures
+venue_abbr: Comput. Struct.
+year: 2023
+volume: 289
+pages: 107187
+doi: 10.1016/j.compstruc.2023.107187
+summary:
+abstract: >-
+  In this paper, a multi-scale modeling approach for the dynamic response of flexible multibody system made of composite material is suggested using the absolute nodal coordinate formulation (ANCF) – multilevel finite element (FE2) method. On many occasions, the analysis of composite structures requires a multi-scale modeling approach. FE2 method is one of the famous multi-scale modeling methods. And it is a versatile computational homogenization approach that is commonly applicable to many different materials. Because the present FE2 is capable of computing the mechanical response at two different scales simultaneously, ANCF element will be used at the macroscopic scale. And the microscopic RVE at each macroscopic integration point will be obtained by the finite element method. Since ANCF element uses only the absolute nodes and gradients, the mass matrix will be constant. Due to such characteristics, when combined with FE2, the linearization process will become easier compared against the existing formulation. And Coriolis or centrifugal force will not need to be considered in the dynamic formulation. Therefore, computational cost will be reduced, and the relevant algebraic manipulation will become simplified. Several numerical examples are presented to demonstrate the improved accuracy and diminished computational cost of the present suggestion.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

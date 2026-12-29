@@ -1,0 +1,28 @@
+type: journal
+scope: international
+number: 1
+title: Length and boundary effects on a nanorod
+authors: [Wonbae Kim, Hayoung Chung, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: AIP Advances
+venue_abbr: AIP Adv.
+year: 2012
+volume: 2
+pages: "042166"
+doi: 10.1063/1.4769881
+summary:
+abstract: >-
+  We investigate length and boundary effects on the equilibrium strain of a ⟨100⟩ copper nanorod with
+  {100} or {110} surfaces. Unlike a nanowire, a free-edged nanorod has finite length and has two more
+  surfaces at both tip and root. Although the area of these two edge surfaces is generally much
+  smaller than that of side surfaces, the effect of the edge surfaces should not be ignored in the
+  equilibrium configuration of a nanorod. In this letter, an analytical model to estimate the
+  equilibrium strain of the nanorod is proposed, and molecular statics simulations are performed to
+  prove the proposed model. As the length of a nanorod increases, the equilibrium strain increases and
+  converges to that of a nanowire. As for the boundary effect, we compare the equilibrium strain of a
+  clamped nanorod with that of a free-edged nanorod.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

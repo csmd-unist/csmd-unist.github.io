@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 19
+title: Material Point Method를 이용한 컴플라이언스와 응력 기반 위상 최적 설계
+authors: [박상현, 박준혁, 정하영]
+venue: 대한기계학회 추계 학술대회
+year: 2022
+location: 제주국제컨벤션 센터, 제주
+date: 2022-11
+topics: [design-optimization]

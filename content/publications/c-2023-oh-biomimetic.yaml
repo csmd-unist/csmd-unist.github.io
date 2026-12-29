@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 40
+title: Design of Biomimetic Material with High Energy Absorption Using Voronoi tessellation and Bayesian Optimization
+authors: [오영택, 정하영]
+venue: 한국멀티스케일학회
+year: 2023
+location: 소노캄, 여수
+date: 2023-12
+presentation: poster
+topics: [design-optimization]

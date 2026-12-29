@@ -1,0 +1,22 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-private*
+.astro/
+cleaned-images/
+
+# Local-only material: must never reach the public repository
+_backup*
+_private*
+.claude/
+.playwright-mcp/
+STATUS.md*
+MORNING_REVIEW.md*
+csmd-homepage-prompt.md
+
+# Environment files and OS noise
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

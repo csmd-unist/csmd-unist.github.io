@@ -1,0 +1,90 @@
+---
+/** One project: title and period, then the facts that are known. */
+import type { ProjectData } from '../../schemas/projects.ts';
+import RichText from '../common/RichText.astro';
+import LinkList from './LinkList.astro';
+import { format_period, get_text_lang, keep_hyphenated_words } from './page_helpers.ts';
+
+interface Props {
+  data: ProjectData;
+}
+
+const { data } = Astro.props;
+const period = format_period(data.start, data.end);
+const facts = [
+  { label: 'Program', value: data.program },
+  { label: 'Sponsor', value: data.sponsor },
+  { label: 'Host', value: data.host },
+  { label: 'Role', value: data.role },
+].flatMap(({ label, value }) => (value === undefined ? [] : [{ label, value }]));
+---
+
+<div class="project">
+  <div>
+    <h3 lang={get_text_lang(data.title)}>{keep_hyphenated_words(data.title)}</h3>
+    {data.title_ko && <p lang="ko">{data.title_ko}</p>}
+    {
+      facts.length > 0 && (
+        <dl>
+          {facts.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd lang={get_text_lang(value)}>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+  {period && <p class="period">{period}</p>}
+  <div class="more">
+    {data.body && <RichText source={data.body} lang={get_text_lang(data.body)} />}
+    <LinkList links={data.links} />
+  </div>
+</div>
+
+<style>
+  h3 {
+    max-width: var(--text-width);
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin-top: var(--space-2);
+  }
+
+  dl > div {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  dt {
+    color: var(--gray);
+  }
+
+  .project :global(.prose) {
+    margin-top: var(--space-3);
+  }
+
+  .period {
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 48rem) {
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 13rem;
+      column-gap: var(--space-6);
+    }
+
+    .period {
+      margin-top: 0;
+    }
+
+    .more {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+id: woosik-kim
+name_en: Woosik Kim
+name_ko: 김우식
+aliases: []
+role: alumni
+program: ms
+start: 2024-09
+end: 2026-08
+topics: []
+education:
+  - degree: MSc
+    year: 2026
+    title: Department of Mechanical Engineering
+    institution: UNIST
+  - degree: BSc
+    year: 2024
+    title: School of Mechanical Engineering
+    institution: UNIST
+internship:
+  - start: 2024-03
+    end: 2024-08
+    topics:
+      - Topology optimization using PINN for sensitivity analysis
+photo: woosik-kim.jpg
+links: []
+current:
+thesis: Two-Stage Moment Fitting with Linear Programming for Stable and Efficient Nonlinear Analysis with Discontinuous Numerical Integration

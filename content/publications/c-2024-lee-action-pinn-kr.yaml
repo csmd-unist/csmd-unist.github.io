@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 52
+title: Study on Action-PINN to Predict the Behavior of the System having Phase Transition
+authors: [이세민, 정하영]
+venue: 한국전산역학 학술대회
+year: 2024
+location: 더케이호텔서울, 서울
+date: 2024-12
+presentation: poster
+topics: [scientific-machine-learning]

@@ -1,0 +1,50 @@
+---
+/** Papers that name a topic in their data file: a few shown, the rest folded. */
+import CitationList from './CitationList.astro';
+import FoldedContent from './FoldedContent.astro';
+import MarkNote from '../members/MarkNote.astro';
+import MoreLink from './MoreLink.astro';
+import { format_count, split_related_publications } from './page_helpers.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  publications: Publication[];
+}
+
+const { publications } = Astro.props;
+const { visible, folded, unlisted_count } = split_related_publications(publications);
+---
+
+{
+  visible.length > 0 && (
+    <div class="related">
+      <h3>Related publications</h3>
+      <div class="note">
+        <MarkNote publications={[...visible, ...folded]} />
+      </div>
+      <CitationList publications={visible} />
+      {folded.length > 0 && (
+        <FoldedContent label={`Show ${folded.length} more`}>
+          <CitationList publications={folded} />
+        </FoldedContent>
+      )}
+      {unlisted_count > 0 && (
+        <p>
+          <MoreLink href="/publications/">
+            {format_count(unlisted_count, 'conference presentation')} on this topic in Publications
+          </MoreLink>
+        </p>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .related {
+    margin-top: var(--space-6);
+  }
+
+  .note {
+    margin-block: var(--space-1) var(--space-4);
+  }
+</style>

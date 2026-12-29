@@ -1,0 +1,215 @@
+---
+/**
+ * Detail panel. Native <dialog> keeps the focus inside, makes the page behind it
+ * inert and closes on Esc. The content of every member waits in a <template>,
+ * which the browser neither renders nor loads images for until it is copied.
+ */
+import MemberPanelContent from './MemberPanelContent.astro';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  members: readonly Member[];
+}
+
+const { members } = Astro.props;
+---
+
+{
+  members.map((member) => (
+    <template data-member-panel={member.id}>
+      <MemberPanelContent member={member} />
+    </template>
+  ))
+}
+
+<dialog class="member-dialog" data-member-dialog>
+  <div class="sheet">
+    <div class="bar">
+      <button type="button" data-member-dialog-close>Close</button>
+    </div>
+    <div class="content" data-member-dialog-content></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-member-dialog]');
+  const content = dialog?.querySelector<HTMLElement>('[data-member-dialog-content]');
+  const close_button = dialog?.querySelector<HTMLButtonElement>('[data-member-dialog-close]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-member-link]');
+  const panels = new Map(
+    [...document.querySelectorAll<HTMLTemplateElement>('[data-member-panel]')].map((panel) => [
+      panel.dataset.memberPanel,
+      panel,
+    ]),
+  );
+  let opener: HTMLAnchorElement | null = null;
+  let is_backdrop_pressed = false;
+  let is_leaving = false;
+
+  /*
+   * An open panel is one entry of the browser history, so "back" closes it.
+   * Every other way to close goes back as well. The entry keeps the member id,
+   * which opens the panel again after a return from another page.
+   */
+  function read_panel_id(): string | undefined {
+    const state: unknown = history.state;
+    return typeof state === 'object' && state !== null && 'member_panel' in state
+      ? String(state.member_panel)
+      : undefined;
+  }
+
+  function leave_panel_entry(): void {
+    if (is_leaving || read_panel_id() === undefined) return;
+    is_leaving = true;
+    history.back();
+  }
+
+  function show_panel(link: HTMLAnchorElement, panel: HTMLTemplateElement): void {
+    if (!dialog || !content) return;
+    opener = link;
+    content.replaceChildren(panel.content.cloneNode(true));
+    dialog.setAttribute('aria-label', link.textContent.trim());
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    close_button?.focus();
+  }
+
+  function follow_history(): void {
+    is_leaving = false;
+    const id = read_panel_id();
+    if (id === undefined) {
+      dialog?.close();
+      return;
+    }
+    const link = [...links].find((item) => item.dataset.memberLink === id);
+    const panel = panels.get(id);
+    if (link && panel && !dialog?.open) show_panel(link, panel);
+  }
+
+  /** Clicks that open a new tab or window keep their usual meaning. */
+  function is_plain_click(event: MouseEvent): boolean {
+    return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  }
+
+  /** Going back to an address with "#students" would scroll to the start of that section. */
+  function drop_address_hash(): void {
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }
+
+  function open_panel(event: MouseEvent): void {
+    const link = event.currentTarget;
+    if (!(link instanceof HTMLAnchorElement) || !is_plain_click(event)) return;
+    const panel = panels.get(link.dataset.memberLink);
+    if (!panel) return;
+    event.preventDefault();
+    drop_address_hash();
+    history.pushState({ member_panel: link.dataset.memberLink }, '');
+    show_panel(link, panel);
+  }
+
+  function close_on_escape(event: Event): void {
+    event.preventDefault();
+    leave_panel_entry();
+  }
+
+  /** The browser may close the dialog without asking, for example on a second Esc. */
+  function finish_close(): void {
+    restore_focus();
+    leave_panel_entry();
+  }
+
+  function restore_focus(): void {
+    content?.replaceChildren();
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  function remember_press(event: MouseEvent): void {
+    is_backdrop_pressed = event.target === dialog;
+  }
+
+  /** Selecting text in the panel and releasing outside must not close it. */
+  function close_on_backdrop(event: MouseEvent): void {
+    if (is_backdrop_pressed && event.target === dialog) leave_panel_entry();
+  }
+
+  for (const link of links) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', open_panel);
+  }
+  close_button?.addEventListener('click', leave_panel_entry);
+  dialog?.addEventListener('cancel', close_on_escape);
+  dialog?.addEventListener('close', finish_close);
+  dialog?.addEventListener('mousedown', remember_press);
+  dialog?.addEventListener('click', close_on_backdrop);
+  window.addEventListener('popstate', follow_history);
+  follow_history();
+</script>
+
+<style>
+  .member-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @media (min-width: 48rem) {
+    .member-dialog {
+      left: auto;
+      width: 36rem;
+    }
+  }
+
+  .member-dialog::backdrop {
+    background: var(--navy);
+    opacity: 0.6;
+  }
+
+  :global(html:has([data-member-dialog][open])) {
+    overflow: hidden;
+  }
+
+  /* Fills the dialog, so that only the backdrop counts as "outside". */
+  .sheet {
+    min-height: 100%;
+  }
+
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-2) var(--page-gutter);
+    background: var(--white);
+  }
+
+  button {
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    padding-inline: var(--space-5);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-3) var(--page-gutter) var(--space-7);
+  }
+</style>

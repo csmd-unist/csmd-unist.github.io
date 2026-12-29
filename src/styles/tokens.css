@@ -1,0 +1,48 @@
+/* Design values. Components use these names, never raw colours or sizes. */
+:root {
+  /* Colour: contrast on white is at least 4.5:1 for ink, navy, navy-mid, gray. */
+  --navy: #132257;
+  --white: #ffffff;
+  --ink: #0b1433;
+  --navy-mid: #2f4a9e;
+  --gray: #566079;
+  --surface: #f3f5fa;
+  --line: #d8deeb;
+  --accent: #f2d54a; /* only on a navy background */
+
+  --font-sans: 'Inter Variable', 'Pretendard Variable', system-ui, sans-serif;
+
+  /* Type scale. Reading text is never smaller than --text-base. */
+  --text-small: 0.875rem; /* labels and captions only */
+  --text-base: 1rem;
+  --text-medium: 1.125rem;
+  --text-large: 1.375rem;
+  --text-xlarge: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --text-display: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 650;
+
+  /* Space scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem);
+
+  --page-width: 75rem;
+  --text-width: 44rem;
+  --page-gutter: clamp(1rem, 0.5rem + 2.2vw, 2.5rem);
+  --header-height: 4rem;
+  --touch-size: 2.75rem; /* 44 px */
+  --radius: 0.25rem;
+}

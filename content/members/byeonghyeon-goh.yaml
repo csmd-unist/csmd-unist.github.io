@@ -1,0 +1,27 @@
+id: byeonghyeon-goh
+name_en: Byeonghyeon Goh
+name_ko: 고병현
+aliases: [Byeonghyeon Go, Beyonghyeon Goh]
+role: alumni
+program: combined
+start: 2020-03
+end: 2026-02
+topics:
+  - Topology optimization considering multiphysics, large-deforming structure
+  - Robust topology optimization considering structural nonlinearity
+  - Programmable materials
+education:
+  - degree: PhD
+    year: 2026
+    title: Department of Mechanical Engineering
+    institution: UNIST
+  - degree: BSc
+    title: UNIST
+employment:
+  - period: Mar 2026 to Jul 2026
+    title: Postdoctoral Researcher
+    institution: CSMD Lab, UNIST
+photo: byeonghyeon-goh.jpg
+links: []
+current: Electronics and Telecommunications Research Institute (ETRI)
+thesis: Development of Boundary-Based Topology Optimization Approaches for Smart Structures Under Finite Strain

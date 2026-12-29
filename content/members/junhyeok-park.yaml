@@ -1,0 +1,32 @@
+# The original site lists the two internship topics once, under both periods, without saying
+# which period they belong to. They are kept in the second entry; the pages show them together.
+id: junhyeok-park
+name_en: Jun Hyeok Park
+name_ko: 박준혁
+aliases: []
+role: student
+program: combined
+start: 2023-03
+end:
+topics:
+  - Topology optimization using machine learning
+  - Machine-learning based multiscale method
+education:
+  - degree: BSc
+    year: 2023
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+internship:
+  - start: 2021-01
+    end: 2021-02
+    topics: []
+  - start: 2022-03
+    end: 2023-02
+    topics:
+      - Ground structure design investigation
+      - Topology optimization
+email: parkjh0685 [at] unist.ac.kr
+photo: junhyeok-park.jpg
+links: []
+current:
+thesis:

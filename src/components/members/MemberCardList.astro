@@ -1,0 +1,29 @@
+---
+import MemberCard from './MemberCard.astro';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  members: readonly Member[];
+}
+
+const { members } = Astro.props;
+---
+
+<ul class="card-list" role="list">
+  {members.map((member) => <MemberCard member={member} />)}
+</ul>
+
+<style>
+  .card-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 44rem) {
+    .card-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-7) var(--space-6);
+    }
+  }
+</style>

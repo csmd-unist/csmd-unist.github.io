@@ -1,0 +1,21 @@
+type: journal
+scope: international
+number: 26
+title: Discovering constitutive equations of crystal structures by sparse identification
+authors: [Sunyoung Im, Hyungjun Kim, Wonbae Kim, Hayoung Chung, Maenghyo Cho]
+corresponding: [Hayoung Chung, Maenghyo Cho]
+equal: []
+not_member: [Hyungjun Kim]
+venue: International Journal of Mechanical Sciences
+venue_abbr: Int. J. Mech. Sci.
+year: 2022
+volume: 236
+pages: 107756
+doi: 10.1016/j.ijmecsci.2022.107756
+summary:
+abstract: >-
+  In this study, the symbolic constitutive equations of single crystal structures were discovered using the sparse identification (SPID) method with an energy criterion. Six materials belonging to three crystal systems were targeted: cubic structures (Si, Ge), tetragonal crystal structures (rutile TiO2, body-centered-tetragonal with fouratom rings (BCT-4) ZnO), and hexagonal crystal structures (wurtzite GaN, wurtzite ZnO). Using ab initio calculation, the stress and tangent modulus of the six crystal structures were generated as reference data under various deformed states. First, the candidates for constitutive equations were constructed from the forminvariants of crystal, which are based on the generated tangent modulus datasets considering the symmetric conditions of crystal structures. Then, using the SPID method, the insignificant candidate terms were eliminated based on the energy criterion. The coefficients of the remaining terms were then viewed as the discovered material constants of each single crystal structure. Subsequently, the prediction accuracy of the SPID constitutive model based on the discovered material constants was investigated under the test-deformed state, which was not included in the modeling process. Furthermore, the discovered SPID models were embedded in nonlinear finite element analyses and verified.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [scientific-machine-learning]

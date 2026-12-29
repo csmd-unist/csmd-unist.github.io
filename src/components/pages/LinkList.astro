@@ -1,0 +1,36 @@
+---
+/** The "links" of a data file. */
+import { get_text_lang } from './page_helpers.ts';
+
+interface Props {
+  links: { label: string; url: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class="link-list" role="list">
+      {links.map(({ label, url }) => (
+        <li>
+          <a href={url} lang={get_text_lang(label)}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+  }
+</style>

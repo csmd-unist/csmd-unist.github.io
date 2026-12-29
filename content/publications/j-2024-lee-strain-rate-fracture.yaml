@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 37
+title: "Strain rate effects on fracture toughness of polymer nanocomposites: A multiscale study"
+authors: [Wonseok Lee, Taewoo Yoo, Kyungmin Baek, Maenghyo Cho, Hayoung Chung, Hyunseong Shin, Yun Seog Lee]
+corresponding: [Hyunseong Shin, Yun Seog Lee]
+equal: []
+venue: Engineering Fracture Mechanics
+venue_abbr: Eng. Fract. Mech.
+year: 2024
+volume: 298
+pages: 109924
+doi: 10.1016/j.engfracmech.2024.109924
+summary:
+abstract: >-
+  We propose a multiscale framework to predict the fracture toughness enhancement in polymer nanocomposites at various strain rates considering the interfacial debonding and subsequent plastic yielding of the matrix mechanisms. The elasto-plastic behavior of pure polymer and polymer nanocomposite is characterized at different strain rates via molecular dynamics simulation, and the fracture toughness enhancement are computed using a multiscale bridging approach via the finite element simulation and linear elastic fracture mechanics. The predicted results show that the toughness enhancement is affected by the strain rate and interfacial characteristics, and that it agrees well with the experimental results. These findings is expected to provide guidelines for predicting the fracture toughness of nanocomposites under various strain rate conditions, as well as insights into the customization of interfacial characteristics for the target toughness.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

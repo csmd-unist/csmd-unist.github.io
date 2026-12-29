@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 20
+title: PINN의 자명해 예측을 방지하기 위한 LAG-PINN 제안
+authors: [이세민, 정하영]
+venue: 한국전산구조공학회 학술심포지엄
+year: 2022
+location: 소노캄 델피조 리조트, 고성
+date: 2022-11
+topics: [scientific-machine-learning]

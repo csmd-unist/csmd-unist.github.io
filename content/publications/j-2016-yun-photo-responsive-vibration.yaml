@@ -1,0 +1,20 @@
+type: journal
+scope: domestic
+number: 1
+title: 광반응 고분자의 동적 진동에 관한 멀티스케일 해석
+authors: [윤정훈, Chenzhe Li, 정하영, 최준명, 조맹효]
+corresponding: []
+equal: []
+venue: 한국전산구조공학회 논문집
+venue_abbr:
+year: 2016
+volume: 29
+pages: "571-576"
+doi: 10.7734/coseik.2016.29.6.571
+summary:
+abstract: >-
+  Photo responsive polymer(PRP) is well known for its photo deformation under UV light, and goes back to its original shape in visible light due to the photoisomerization of the azobenzene inside the PRP. In this paper, dynamic study of the vibration in PRP is discussed. In order to predict photo-deformation of the PRP a multiscale modeling is introduced which covers quantum level photo excitation, microscopic morphology, and macroscopic deformation of the PRP. A simple 1D beam model is introduced to model dynamic bending behavior of the PRP. Through fast Fourious transformation analysis, we identify that vibration frequency of the PRP can be controlled by light polarization angle.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

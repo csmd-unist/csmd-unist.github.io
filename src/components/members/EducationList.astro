@@ -1,0 +1,30 @@
+---
+/** "MSc (2026) - School, University" per degree. Entries without a degree keep the longer form. */
+import HistoryList from './HistoryList.astro';
+import { describe_education, get_text_lang } from './member_labels.ts';
+import type { MemberData } from '../../schemas/members.ts';
+
+interface Props {
+  entries: MemberData['education'];
+}
+
+const { entries } = Astro.props;
+const degrees = entries.map(describe_education).filter((line) => line !== undefined);
+const others = entries.filter((entry) => describe_education(entry) === undefined);
+---
+
+{
+  degrees.length > 0 && (
+    <ul class="education" role="list">
+      {degrees.map((line) => <li lang={get_text_lang(line)}>{line}</li>)}
+    </ul>
+  )
+}
+{others.length > 0 && <HistoryList entries={others} />}
+
+<style>
+  .education {
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>

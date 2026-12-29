@@ -1,0 +1,26 @@
+id: seungheon-shin
+name_en: Seungheon Shin
+name_ko: 신승헌
+aliases: []
+role: student
+program: combined
+start: 2023-09
+end:
+topics:
+  - Topology optimization for Additive Manufacturing
+  - Multi-disciplinary Design Optimization
+education:
+  - degree: BSc
+    year: 2023
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+internship:
+  - start: 2023-01
+    end: 2023-08
+    topics:
+      - Bayesian Optimization
+email: hunnav [at] unist.ac.kr
+photo: seungheon-shin.jpg
+links: []
+current:
+thesis:

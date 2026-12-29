@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 8
+title: "멀티스케일 해석과 인공 신경망: 지능 재료 사례를 중심으로"
+authors: [정하영]
+venue: 한국 소음진동공학회 (유망신진과학자 특별세션)
+year: 2021
+location: 제주
+date: 2021-11
+topics: [scientific-machine-learning, multiscale-multiphysics-analysis]

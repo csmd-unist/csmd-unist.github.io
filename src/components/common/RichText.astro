@@ -1,0 +1,33 @@
+---
+/** Prints a "body" field. Use it for every rich_text value; never use set:html. */
+import InlineText from './InlineText.astro';
+import { parse_rich_text } from '../../lib/rich_text.ts';
+
+interface Props {
+  source: string;
+  /** Language of the text when it is not English. */
+  lang?: 'ko';
+}
+
+const { source, lang } = Astro.props;
+const blocks = parse_rich_text(source);
+---
+
+<div class="prose" lang={lang}>
+  {
+    blocks.map((block) => {
+      if (block.kind === 'heading') return <h3><InlineText pieces={block.pieces} /></h3>;
+      if (block.kind === 'paragraph') return <p><InlineText pieces={block.pieces} /></p>;
+      const ListTag = block.kind === 'bullet_list' ? 'ul' : 'ol';
+      return (
+        <ListTag>
+          {block.items.map((pieces) => (
+            <li>
+              <InlineText pieces={pieces} />
+            </li>
+          ))}
+        </ListTag>
+      );
+    })
+  }
+</div>

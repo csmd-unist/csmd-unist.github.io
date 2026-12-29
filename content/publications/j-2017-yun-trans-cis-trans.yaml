@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 12
+title: Multiscale modeling and its validation of the trans-cis-trans reorientation based photodeformation in azobenzene-doped liquid crystal polymer
+authors: [Jung-Hoon Yun, Chenzhe Li, Hayoung Chung, Joonmyung Choi, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: International Journal of Solids and Structures
+venue_abbr: Int. J. Solids Struct.
+year: 2017
+volume: 128
+pages: "36-49"
+doi: 10.1016/j.ijsolstr.2017.08.011
+summary:
+abstract: >-
+  We propose a new model for predicting the trans-cis-trans reorientation (TCTR)-based photodeformation of the azobenzene-doped liquid-crystal polymer (azo-LCP). The model was validated through the results of a bi-directional photobending experiment performed at various temperatures and mole ratios of the azobenzene monomer within the azo-LCP. Through both numerical and experimental investigations, we found that the photobending curvature of the azo-LCP shows a maximum point at certain temperatures, but only shows a proportional relationship with the azobenzene mole ratio within the azo-LCP. We conﬁrmed that this tendency is caused by the change in the polymeric constraint with the temperature and the low light propagation in azo-LCP.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

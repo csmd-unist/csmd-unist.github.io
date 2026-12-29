@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 13
+number_set: before-unist
+title: Molecular dynamics simulation model for the optically deformable liquid-crystalline polymers
+authors: [Joonmyung Choi, Hayoung Chung, Jung-Hoon Yun, Maenghyo Cho]
+venue: 2014 Symposium on the Multiscale & Multiphysics Mechanics (MMM’14), Division of CAE & Applied Mechanics, KSME
+year: 2014
+location: Gyeongju The-K Hotel
+date: 2014-12
+topics: [multiscale-multiphysics-analysis]

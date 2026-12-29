@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 12
+number_set: before-unist
+title: "Photo-responsive polymer: Multiscale and multiphysics analysis from quantum to continuum mechanics"
+authors: [Maenghyo Cho, Hayoung Chung, Joonmyung Choi, Jung-Hoon Yun]
+venue: 2014 Symposium on the Multiscale & Multiphysics Mechanics (MMM’14), Division of CAE & Applied Mechanics, KSME
+year: 2014
+location: Gyeongju The-K Hotel
+date: 2014-12
+topics: [multiscale-multiphysics-analysis]

@@ -1,0 +1,21 @@
+id: juheon-kim
+name_en: Juheon Kim
+name_ko: 김주헌
+aliases: []
+role: student
+program: combined
+start: 2020-08
+end:
+topics:
+  - Virtual testing of additively manufactured material
+  - Molecular dynamics simulation of semiconductor materials and processes
+education:
+  - degree: BSc
+    year: 2020
+    title: School of Mechanical, Aerospace and Nuclear Engineering
+    institution: UNIST
+email: heonkim [at] unist.ac.kr
+photo: juheon-kim.jpg
+links: []
+current:
+thesis:

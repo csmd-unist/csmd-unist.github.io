@@ -1,0 +1,28 @@
+type: journal
+scope: international
+number: 38
+title: Multiscale study of shape-memory behavior of semi-crystalline polyurethane nanocomposites doped with silica nanoparticles based on coarse-grained molecular dynamics simulation
+authors: [Sungwoo Park, Junghwan Moon, Yun Seog Lee, Hayoung Chung, Maenghyo Cho, Seunghwa Yang]
+corresponding: [Maenghyo Cho, Seunghwa Yang]
+equal: []
+venue: ACS Applied Polymer Materials
+venue_abbr: ACS Appl. Polym. Mater.
+year: 2024
+volume: 6
+pages: "3192-3206"
+doi: 10.1021/acsapm.3c02968
+summary:
+abstract: >-
+  The thermo-mechanical behavior of shape-memory polyurethane (SMPU)–silica nanocomposites is studied.
+  We propose a coarse-grained (CG) molecular dynamics (MD) model and capture atomic-level
+  interactions, focusing on the interfacial region between the polymer matrix and nanoparticles. The
+  shape-memory performances are evaluated according to the hard segment content (HSC) of the SMPU
+  matrix and the weight percentage of nanoparticles. The study reveals that elevated silica contents
+  trigger nanoparticle clustering, degrading the shape recovery. Additionally, HSC affects the
+  matrix–nanoparticle compatibility and determines the degree of nanoparticle agglomeration and
+  shape-memory properties. These findings contribute to designing deformations in semicrystalline
+  shape-memory polymer nanocomposites and actuators.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

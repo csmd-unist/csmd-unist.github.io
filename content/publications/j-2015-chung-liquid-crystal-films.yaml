@@ -1,0 +1,36 @@
+type: journal
+scope: international
+number: 3
+title: "Light and thermal responses of liquid crystal network films: A finite element study"
+authors: [Hayoung Chung, Joonmyung Choi, Jung-Hoon Yun, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: Physical Review E
+venue_abbr: Phys. Rev. E
+year: 2015
+volume: 91
+pages: "042503"
+doi: 10.1103/physreve.91.042503
+summary:
+abstract: >-
+  As a polymeric system incorporating rigid molecules within its structure, the liquid-crystal network
+  (LCN) has been envisaged as a novel heterogeneous material. Under the influence of external stimuli,
+  the orientational order of the liquid-crystalline phase becomes dilute and overall anisotropy is
+  hence decreased; the actinic light absorbed by photochromic molecules, for example, induces the
+  geometric isomerization and subsequently yields internal stress within the local network. In this
+  study we investigate light- and temperature-induced spontaneous deformations of the LCN structure
+  via a three-dimensional finite element model that incorporates geometric nonlinearity with a
+  photomechanical constitutive model. We first examine the bending behavior and its nonlinearity and
+  then parametrically study the various behaviors that stem from different origins ranging from the
+  microscale to the macroscale: (i) the geometry of the LCN film, (ii) the macroscopic global order,
+  (iii) the distorted mesogenic orientation due to the Fredericks distortion, and (iv) defect-induced
+  instability. These interrelated behaviors demonstrate both the simulation capability and the
+  necessity of the presenting framework. By employing a nonlinear consideration along with a
+  microscopic shape parameter r the present approach facilitates further understanding of
+  photomechanical physics such as the deconvolution of various stimuli and the deformed shape obtained
+  due to snap-through instability. Furthermore, this study may offer insight into the design of
+  light-sensitive actuation systems by deepening our knowledge and providing an efficient measure.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

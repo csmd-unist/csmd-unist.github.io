@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 24
+title: Analysis and optimization of thermoelastic structures with tension–compression asymmetry
+authors: [Zongliang Du, Yibo Jia, Hayoung Chung, Yupeng Zhang, Yuan Li, Hao Zhou, Xu Guo]
+corresponding: [Hayoung Chung, Xu Guo]
+equal: []
+venue: International Journal of Solids and Structures
+venue_abbr: Int. J. Solids Struct.
+year: 2022
+volume: "254-255"
+pages: 111897
+doi: 10.1016/j.ijsolstr.2022.111897
+summary:
+abstract: >-
+  Many engineering and biological materials have been found to have tension–compression asymmetry properties. An extension of the linear thermoelastic behavior called a bi-modulus constitutive model is proposed to study the impact of thermo-mechanical coupling in such materials and structures. The well-posedness of the corresponding bi-modulus thermoelasticity problems is confirmed via a variational approach. An efficient numerical analysis method is developed for such nontrivial material behavior and is further employed for structural topology optimization. The importance of the proposed analysis and design framework is demonstrated by the significant impact of the tension–compression asymmetry and thermal effect on structural responses and optimum structural configurations.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [design-optimization]

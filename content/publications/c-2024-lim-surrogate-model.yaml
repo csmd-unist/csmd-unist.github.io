@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 42
+title: 차원축소와 딥러닝을 활용한 대형 탄소성 문제의 대리모델 개발
+authors: [임선영, 정하영, 장성민]
+not_member: [장성민]
+venue: 대한기계학회 CAE 및 응용역학 부문
+year: 2024
+location: 휘닉스아일랜드, 제주
+date: 2024-05
+topics: [scientific-machine-learning]

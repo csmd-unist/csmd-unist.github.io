@@ -1,0 +1,78 @@
+---
+/** One publication list of the panel. Entries after the first few are folded. */
+import PublicationItems from './PublicationItems.astro';
+import type { Publication } from '../../lib/site_data.ts';
+
+const VISIBLE_COUNT = 5;
+
+interface Props {
+  title: string;
+  publications: readonly Publication[];
+}
+
+const { title, publications } = Astro.props;
+const visible = publications.slice(0, VISIBLE_COUNT);
+const folded = publications.slice(VISIBLE_COUNT);
+---
+
+{
+  publications.length > 0 && (
+    <section>
+      <h3>
+        {title} ({publications.length})
+      </h3>
+      <ul role="list">
+        <PublicationItems publications={visible} />
+      </ul>
+      {folded.length > 0 && (
+        <details>
+          <summary>
+            <span class="label-more">Show {folded.length} more</span>
+            <span class="label-less">Show fewer</span>
+          </summary>
+          <ul role="list">
+            <PublicationItems publications={folded} />
+          </ul>
+        </details>
+      )}
+    </section>
+  )
+}
+
+<style>
+  h3 {
+    margin-bottom: var(--space-3);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: var(--touch-size);
+    margin-block: var(--space-2);
+    color: var(--navy-mid);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .label-less,
+  details[open] .label-more {
+    display: none;
+  }
+
+  details[open] .label-less {
+    display: inline;
+  }
+</style>

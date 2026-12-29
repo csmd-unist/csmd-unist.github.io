@@ -1,0 +1,69 @@
+---
+/** Home: first screen, then three research areas, three papers and three news entries. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CitationList from '../components/pages/CitationList.astro';
+import ContentRow from '../components/pages/ContentRow.astro';
+import HomeHero from '../components/pages/HomeHero.astro';
+import NewsLinks from '../components/pages/NewsLinks.astro';
+import HomeTopics from '../components/pages/HomeTopics.astro';
+import MarkNote from '../components/members/MarkNote.astro';
+import MoreLink from '../components/pages/MoreLink.astro';
+import { get_news, get_page, get_publications, get_research_topics } from '../lib/site_data.ts';
+
+const HOME_ENTRY_COUNT = 3;
+const page = await get_page('home');
+const topics = (await get_research_topics()).filter(({ data }) => data.featured).slice(0, HOME_ENTRY_COUNT);
+const papers = (await get_publications()).filter(({ data }) => data.type === 'journal').slice(0, HOME_ENTRY_COUNT);
+const news = (await get_news()).slice(0, HOME_ENTRY_COUNT);
+---
+
+<BaseLayout description={page?.tagline}>
+  <HomeHero tagline={page?.tagline} image={page?.image} />
+  <div class="container page-body">
+    {
+      topics.length > 0 && (
+        <section class="topics">
+          <h2>Research areas</h2>
+          <HomeTopics topics={topics} />
+        </section>
+      )
+    }
+    {
+      papers.length > 0 && (
+        <ContentRow title="Recent papers">
+          <div class="marks">
+            <MarkNote publications={papers} />
+          </div>
+          <CitationList publications={papers} />
+          <MoreLink href="/publications/">All publications</MoreLink>
+        </ContentRow>
+      )
+    }
+    {
+      news.length > 0 && (
+        <ContentRow title="Recent news">
+          <NewsLinks entries={news} />
+          <MoreLink href="/news/">All news</MoreLink>
+        </ContentRow>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page-body {
+    padding-top: var(--space-section);
+  }
+
+  .topics {
+    margin-bottom: var(--space-section);
+  }
+
+  .marks {
+    margin-bottom: var(--space-4);
+  }
+
+  .topics h2 {
+    margin-bottom: var(--space-4);
+  }
+</style>

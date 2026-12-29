@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 27
+title: Material Point Method의 응력을 고려한 위상최적설계
+authors: [박상현, 정하영]
+venue: 한국전산구조공학회 정기학술대회
+year: 2023
+location: 디오션리조트, 여수
+date: 2023-04
+topics: [design-optimization]

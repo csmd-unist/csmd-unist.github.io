@@ -1,0 +1,76 @@
+# Checks every pull request. deploy.yml runs the same job before it publishes.
+# Nothing here has write access, and no stored secret is used.
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The merge commit and its parents, to tell which files the pull request changes.
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: 콘텐츠 검사 (check)
+        id: content
+        env:
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: npm run check
+
+      # For students who use the web page only: the pictures without metadata, to upload again.
+      - name: 정리한 그림 만들기
+        if: failure() && steps.content.outcome == 'failure'
+        continue-on-error: true
+        run: node scripts/clean_images.ts --output cleaned-images
+
+      - name: 정리한 그림 올리기 (Artifacts)
+        if: failure() && steps.content.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cleaned-images
+          path: cleaned-images/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: 타입 검사 (typecheck)
+        run: npm run typecheck
+
+      - name: 시험 (test)
+        run: npm test
+
+      - name: 빌드 (build)
+        run: npm run build
+
+      - name: 빌드 결과 검사 (check:dist)
+        run: npm run check:dist
+
+      - name: Keep the site for deploy.yml
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/

@@ -1,0 +1,39 @@
+---
+/** All publications in the groups, numbers and years of the original site. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/common/PageHeading.astro';
+import PublicationFilter from '../../components/publications/PublicationFilter.astro';
+import PublicationSection from '../../components/publications/PublicationSection.astro';
+import { build_sections, list_years } from '../../components/publications/publication_list.ts';
+import { CORRESPONDING_MARK, EQUAL_MARK } from '../../lib/citation.ts';
+import { get_publications } from '../../lib/site_data.ts';
+
+const publications = await get_publications();
+---
+
+<BaseLayout title="Publications" description="Journal articles and conference talks of the CSMD Lab, UNIST.">
+  <PageHeading title="Publications" />
+  <div class="container page-body">
+    <ul class="legend" aria-label="Marks in the author lists" role="list">
+      <li><strong>Bold</strong> CSMD Lab member</li>
+      <li><strong>{CORRESPONDING_MARK}</strong> Corresponding author</li>
+      <li><strong>{EQUAL_MARK}</strong> Equal contribution (co-first author)</li>
+    </ul>
+    <PublicationFilter years={list_years(publications)} total={publications.length} />
+    {build_sections(publications).map((section) => <PublicationSection section={section} />)}
+  </div>
+</BaseLayout>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    color: var(--gray);
+  }
+
+  strong {
+    margin-right: var(--space-1);
+    color: var(--ink);
+  }
+</style>

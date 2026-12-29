@@ -1,0 +1,146 @@
+---
+/**
+ * Table with the name and a few more columns. Narrow windows show each row as a
+ * block; the explicit roles keep it a table for screen readers in that layout.
+ */
+import { get_display_name } from '../../lib/member_sections.ts';
+import { get_second_name, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+export interface AlumniRow {
+  member: Member;
+  cells: readonly (string | undefined)[];
+  /** Printed instead of the usual names. */
+  name?: string | undefined;
+}
+
+interface Props {
+  /** Element id of the heading that names the table. */
+  labelled_by: string;
+  columns: readonly string[];
+  rows: readonly AlumniRow[];
+}
+
+const { labelled_by, columns, rows } = Astro.props;
+---
+
+<table role="table" aria-labelledby={labelled_by}>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col">Name</th>
+      {columns.map((column) => <th role="columnheader" scope="col">{column}</th>)}
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {
+      rows.map(({ member, cells, name: given_name }) => {
+        const name = given_name ?? get_display_name(member.data);
+        const second_name = given_name ? undefined : get_second_name(member.data);
+        return (
+          <tr role="row">
+            <th role="rowheader" scope="row">
+              <a href={`/members/${member.id}/`} lang={get_text_lang(name)} data-member-link={member.id}>
+                {name}
+              </a>
+              {second_name && <span lang="ko">{second_name}</span>}
+            </th>
+            {cells.map((cell) => (
+              <td role="cell" lang={cell && get_text_lang(cell)}>{cell}</td>
+            ))}
+          </tr>
+        );
+      })
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  :is(th, td) {
+    padding: 0;
+  }
+
+  th {
+    font-weight: var(--weight-regular);
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    margin-right: var(--space-2);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (max-width: 43.99rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    table,
+    tbody {
+      display: block;
+    }
+
+    /* Name and last cell take a full line each, the short cells share one. */
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-4);
+      padding-block: var(--space-2) var(--space-3);
+    }
+
+    tbody :is(th, td:last-child) {
+      flex-basis: 100%;
+    }
+
+    td:empty {
+      display: none;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    table {
+      table-layout: fixed;
+    }
+
+    thead th {
+      padding-block: var(--space-2);
+      color: var(--gray);
+    }
+
+    thead th:first-child {
+      width: 29%;
+    }
+
+    thead th:last-child {
+      width: 37%;
+    }
+
+    :is(th, td):not(:last-child) {
+      padding-right: var(--space-5);
+    }
+
+    td {
+      padding-block: var(--space-2);
+    }
+
+    :is(th, td) {
+      vertical-align: baseline;
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+/** An image named in a data file, resized at build time, with its credit. */
+import { Image } from 'astro:assets';
+import { get_content_image } from '../../lib/content_images.ts';
+import type { CollectionName } from '../../schemas/index.ts';
+
+interface Props {
+  collection: CollectionName;
+  image: { file: string; alt: string; credit?: string };
+  /** Widest size on screen in CSS pixels. */
+  max_width: number;
+  /** Load at once. Only for the image of the first screen. */
+  is_first_screen?: boolean;
+}
+
+const { collection, image, max_width, is_first_screen = false } = Astro.props;
+const source = get_content_image(collection, image.file);
+const shown_width = Math.min(source.width, max_width);
+const widths = [480, 800, 1200, 1600, 2400].filter((width) => width <= Math.min(source.width, max_width * 2));
+---
+
+<figure>
+  <Image
+    src={source}
+    alt={image.alt}
+    width={shown_width}
+    widths={[...new Set([...widths, shown_width])]}
+    sizes={`(min-width: ${shown_width}px) ${shown_width}px, 100vw`}
+    loading={is_first_screen ? 'eager' : 'lazy'}
+    fetchpriority={is_first_screen ? 'high' : undefined}
+  />
+  {image.credit && <figcaption>{image.credit}</figcaption>}
+</figure>
+
+<style>
+  /* A tall figure must not fill the whole window. */
+  img {
+    width: auto;
+    max-height: 32rem;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-small);
+  }
+</style>

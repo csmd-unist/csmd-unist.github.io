@@ -1,0 +1,104 @@
+---
+/** Section list: fixed on the left in wide windows, one line on top in narrow ones. */
+import { MEMBER_SECTIONS } from '../../lib/navigation.ts';
+import type { MemberSectionId } from '../../lib/member_sections.ts';
+
+export interface SectionNavGroup {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  groups_by_section: Partial<Record<MemberSectionId, readonly SectionNavGroup[]>>;
+}
+
+/** Short enough for one line in a window of 360 px. */
+const SHORT_TITLES: Record<MemberSectionId, string> = {
+  professor: 'Professor',
+  postdoc: 'Post-docs',
+  students: 'Students',
+  alumni: 'Alumni',
+};
+
+const { groups_by_section } = Astro.props;
+---
+
+<nav class="section-nav" aria-label="Sections of this page">
+  <ul class="sections" role="list">
+    {
+      MEMBER_SECTIONS.map(({ id }) => (
+        <li>
+          <a href={`#${id}`}>{SHORT_TITLES[id]}</a>
+          <ul class="groups" role="list">
+            {groups_by_section[id]?.map((group) => (
+              <li>
+                <a href={`#${group.id}`}>{group.title}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .section-nav {
+    position: sticky;
+    top: calc(var(--header-height) + 1px);
+    z-index: 5;
+    background: var(--white);
+  }
+
+  .sections {
+    display: flex;
+    justify-content: space-between;
+    max-width: 30rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    color: var(--navy);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .groups {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .section-nav {
+      top: calc(var(--header-height) + var(--space-5));
+      align-self: start;
+      max-height: calc(100vh - var(--header-height) - var(--space-6));
+      overflow-y: auto;
+    }
+
+    .sections {
+      display: block;
+    }
+
+    .groups {
+      display: block;
+    }
+
+    .groups a {
+      padding-left: var(--space-4);
+      color: var(--gray);
+      font-weight: var(--weight-regular);
+      line-height: var(--leading-snug);
+    }
+
+    a:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+</style>

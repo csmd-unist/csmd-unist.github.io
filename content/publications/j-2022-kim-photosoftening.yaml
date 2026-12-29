@@ -1,0 +1,28 @@
+type: journal
+scope: international
+number: 27
+title: "Effect of azobenzene composition ratio on the degree of photosoftening: Experimental and molecular dynamics simulation studies"
+authors: [Hyunsu Kim, Sungwoo Park, Hayoung Chung, Chenzhe Li, Maenghyo Cho]
+corresponding: [Maenghyo Cho]
+equal: []
+venue: Mechanics of Advanced Materials and Structures
+venue_abbr: Mech. Adv. Mat. Struct.
+year: 2022
+volume: 31
+pages: "927-934"
+doi: 10.1080/15376494.2022.2127037
+summary:
+abstract: >-
+  Azobenzene-incorporated liquid crystalline polymer (azo-LCP), which undergo property change and
+  deformation upon Ultra violet and visible light stimulation, are promising materials in various
+  fields. This study investigated the effect of azobenzene concentration on photosoftening based on
+  the photoisomerization of an azo-LCP. The experimental results confirmed that as the azobenzene
+  concentration increased, the order parameter decreased and mechanical properties deteriorated.
+  Photoisomerization and photosoftening was also conducted on an azo-LCP unit cell constructed by
+  molecular dynamics simulation. The simulation results showed that changes in the order parameter,
+  length contraction and elastic modulus due to the photosoftening, in alignment with the experimental
+  results.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

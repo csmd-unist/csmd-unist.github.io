@@ -1,0 +1,63 @@
+---
+/** Button that shows an email address. The address itself is not in the HTML. */
+import { encode_email } from '../../lib/protected_email.ts';
+
+interface Props {
+  email: string;
+  /** Text of the button in the language of the page part. */
+  label?: string;
+  /** Whose address it is, read by screen readers. */
+  owner?: string;
+}
+
+const { email, label = 'Show email', owner } = Astro.props;
+---
+
+<button type="button" class="protected-email" data-email={encode_email(email)}>
+  {label}
+  {owner && <span class="visually-hidden">{` of ${owner}`}</span>}
+</button>
+
+<script>
+  import { decode_email } from '../../lib/protected_email.ts';
+
+  /** The listener is on the document because the member panel copies its content on demand. */
+  function show_email(event: MouseEvent): void {
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>('button[data-email]') : null;
+    if (!button?.dataset.email) return;
+    const address = decode_email(button.dataset.email);
+    const link = document.createElement('a');
+    link.className = button.className;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    button.replaceWith(link);
+    link.focus();
+  }
+
+  document.addEventListener('click', show_email);
+</script>
+
+<style is:global>
+  .protected-email {
+    display: none;
+    align-items: center;
+    max-width: 100%;
+    min-height: var(--touch-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--navy-mid);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  /* The button does nothing without JavaScript. */
+  @media (scripting: enabled) {
+    .protected-email {
+      display: inline-flex;
+    }
+  }
+</style>

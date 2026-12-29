@@ -1,0 +1,4 @@
+name: "GPU cluster #2"
+category: Computer clusters
+order: 3
+body: RTX 2080 Ti x 4

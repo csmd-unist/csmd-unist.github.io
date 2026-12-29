@@ -1,0 +1,19 @@
+type: journal
+scope: international
+number: 64
+title: Topology Optimization of Large Deformation Thermoelastic Structures using the Material Point Method
+authors: [Sanghyeon Park, Byeonghyeon Goh, Hayoung Chung]
+corresponding: [Hayoung Chung]
+equal: []
+venue: Computational Mechanics
+venue_abbr: Comput. Mech.
+year: 2026
+volume:
+pages:
+doi:
+summary:
+abstract:
+abstract_source:
+figure_alt:
+figure_source:
+topics: [design-optimization]

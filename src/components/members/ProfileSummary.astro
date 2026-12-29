@@ -1,0 +1,30 @@
+---
+/** Status, period and home institution in short lines. */
+import { describe_period, describe_status, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+}
+
+const { member } = Astro.props;
+const { data } = member;
+const period = describe_period(data);
+---
+
+<div class="summary">
+  <p class="status">{describe_status(data)}</p>
+  {data.affiliation && <p lang={get_text_lang(data.affiliation)}>{data.affiliation}</p>}
+  {period && <p>{period}</p>}
+</div>
+
+<style>
+  .summary {
+    color: var(--gray);
+  }
+
+  .status {
+    color: var(--ink);
+    font-weight: var(--weight-medium);
+  }
+</style>

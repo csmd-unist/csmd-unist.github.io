@@ -1,0 +1,10 @@
+kind: contact
+address:
+  - Ulsan National Institute of Science and Technology
+  - "50 UNIST-gil, Ulju-gun, Ulsan, 44919, Republic of Korea"
+address_ko:
+  - "112동 801-12호, 울산광역시 유니스트 길 50, 44919, 울산과학기술원"
+office: "Bldg. 112, Rm. 801-12"
+laboratory: "Bldg. 112, Rm. 803"
+email: hychung [at] unist.ac.kr
+map_url: https://www.google.com/maps/search/?api=1&query=Ulsan%20National%20Institute%20of%20Science%20and%20Technology

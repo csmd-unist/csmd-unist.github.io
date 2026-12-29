@@ -1,0 +1,44 @@
+id: hayoung-chung
+name_en: Hayoung Chung
+name_ko: 정하영
+aliases: [Chung Hayoung]
+role: professor
+program:
+start: 2019-09
+end:
+position: Associate Professor
+affiliation: Department of Mechanical Engineering, School of Engineering, Ulsan National Institute of Science and Technology (UNIST), Ulsan, Republic of Korea
+topics:
+  - Modeling and Analysis of Structural Nonlinearity
+  - Simulation of Multifunctional Behaviors of Novel Materials
+  - Multiscale and Multifunctional Modeling of Materials and Structures
+  - Large-scale (Parallel) Topology Optimization
+  - Structural Optimization considering Nonlinearity
+education:
+  - period: Sep 2010 to Feb 2017
+    title: Ph.D., Department of Mechanical and Aerospace Engineering
+    institution: Seoul National University, South Korea
+    detail: "Multiscale mechanics design division. Advisor: Prof. Maenghyo Cho"
+  - period: Mar 2006 to Aug 2010
+    title: B.S., Department of Mechanical and Aerospace Engineering
+    institution: Seoul National University, South Korea
+employment:
+  - period: Sep 2023 to present
+    title: Associate Professor, Department of Mechanical Engineering
+    institution: UNIST, South Korea
+  - period: Sep 2019 to Aug 2023
+    title: Assistant Professor, Department of Mechanical Engineering
+    institution: UNIST, South Korea
+    detail: Previously School of Mechanical, Aerospace and Nuclear Engineering
+  - period: Mar 2017 to Aug 2019
+    title: Postdoctoral researcher, Structural Engineering Department
+    institution: UC San Diego, USA
+    detail: "PI: Hyunsun Alicia Kim"
+service:
+  - "Journal reviewer: Structural and Multidisciplinary Optimization; International Journal of Precision Engineering and Manufacturing; Multiscale Science and Engineering; Journal of Mechanical Science and Technology; PLOS One; Journal of Thermal Stresses; Engineering Optimization; Journal of Mechanical Design"
+  - "Member: AIAA; USACM; KSME; COSEIK; KMSM; KSNVE; KSDO"
+email: hychung [at] unist.ac.kr
+photo: hayoung-chung.jpg
+links: []
+current:
+thesis: A multiscale analysis and design of the light-responsive liquid crystal polymer using nonlinear finite element shell model

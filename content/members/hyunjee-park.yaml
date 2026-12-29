@@ -1,0 +1,25 @@
+id: hyunjee-park
+name_en: Hyunjee Park
+name_ko: 박현지
+aliases: []
+role: student
+program: combined
+start: 2025-09
+end:
+topics:
+  - Large scale level-set topology optimization considering large-deforming structure
+  - LLM-based multi agent system for automating topology optimization process
+education:
+  - degree: BSc
+    year: 2025
+    title: UNIST
+internship:
+  - start: 2024-02
+    end: 2025-08
+    topics:
+      - Topology Optimization using PETSc
+email: sapienshyun [at] unist.ac.kr
+photo: hyunjee-park.png
+links: []
+current:
+thesis:

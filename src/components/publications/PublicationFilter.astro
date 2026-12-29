@@ -1,0 +1,219 @@
+---
+/** Filter by type, scope and year. Hidden when JavaScript is off; the full list stays. */
+import { format_result_count } from './publication_filter.ts';
+
+interface Props {
+  years: number[];
+  total: number;
+}
+
+const { years, total } = Astro.props;
+---
+
+<div class="filter" role="group" aria-label="Filter publications" data-filter>
+  <label>
+    <span>Type</span>
+    <select data-filter-type autocomplete="off">
+      <option value="">All types</option>
+      <option value="journal">Journals</option>
+      <option value="conference">Conferences</option>
+    </select>
+  </label>
+  <label>
+    <span>Scope</span>
+    <select data-filter-scope autocomplete="off">
+      <option value="">All scopes</option>
+      <option value="international">International</option>
+      <option value="domestic">Domestic</option>
+    </select>
+  </label>
+  <label>
+    <span>Year</span>
+    <select data-filter-year autocomplete="off">
+      <option value="">All years</option>
+      {years.map((year) => <option value={year}>{year}</option>)}
+    </select>
+  </label>
+  <div class="result">
+    <p role="status" data-filter-status>{format_result_count(total, total)}</p>
+    <button type="button" data-filter-reset hidden>Show all</button>
+  </div>
+</div>
+
+<script>
+  import { NO_FILTER, accepts_group, accepts_year, format_result_count, is_filtering } from './publication_filter.ts';
+  import type { FilterChoice } from './publication_filter.ts';
+
+  const type_select = document.querySelector<HTMLSelectElement>('[data-filter-type]');
+  const scope_select = document.querySelector<HTMLSelectElement>('[data-filter-scope]');
+  const year_select = document.querySelector<HTMLSelectElement>('[data-filter-year]');
+  const reset_button = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+
+  function read_choice(): FilterChoice {
+    return {
+      type: type_select?.value ?? '',
+      scope: scope_select?.value ?? '',
+      year: year_select?.value ?? '',
+    };
+  }
+
+  function write_choice(choice: FilterChoice): void {
+    if (type_select) type_select.value = choice.type;
+    if (scope_select) scope_select.value = choice.scope;
+    if (year_select) year_select.value = choice.year;
+  }
+
+  /** Hides the years that do not match and returns the number of entries left. */
+  function filter_part(part: HTMLElement, choice: FilterChoice): number {
+    let shown = 0;
+    for (const block of part.querySelectorAll<HTMLElement>('[data-year]')) {
+      block.hidden = !accepts_year(choice, block.dataset.year);
+      if (!block.hidden) shown += Number(block.dataset.count);
+    }
+    part.hidden = shown === 0;
+    return shown;
+  }
+
+  function filter_section(section: HTMLElement, choice: FilterChoice): number {
+    let shown = 0;
+    if (accepts_group(choice, section.dataset)) {
+      for (const part of section.querySelectorAll<HTMLElement>('[data-part]')) shown += filter_part(part, choice);
+    }
+    section.hidden = shown === 0 && is_filtering(choice);
+    const count = section.querySelector('[data-group-count]');
+    if (count) count.textContent = String(shown);
+    return shown;
+  }
+
+  function count_entries(): number {
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-group] [data-year]')];
+    return blocks.reduce((sum, block) => sum + Number(block.dataset.count), 0);
+  }
+
+  function apply_filter(): void {
+    const choice = read_choice();
+    const shown = sections.reduce((sum, section) => sum + filter_section(section, choice), 0);
+    const text = format_result_count(shown, count_entries());
+    if (status && status.textContent !== text) status.textContent = text;
+    if (reset_button) reset_button.hidden = !is_filtering(choice);
+  }
+
+  function clear_filter(): void {
+    write_choice(NO_FILTER);
+    apply_filter();
+  }
+
+  /** The id in an address, or nothing when the address is broken, such as "#%". */
+  function read_target_id(hash: string): string {
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch {
+      return '';
+    }
+  }
+
+  /** A link to a place that the filter hides shows the whole list again. */
+  function reveal_target(hash: string): void {
+    const target = hash.length > 1 ? document.getElementById(read_target_id(hash)) : null;
+    if (!target) return;
+    if (target.closest('[hidden]')) clear_filter();
+    const details = target.querySelector<HTMLDetailsElement>(':scope > details');
+    if (details) details.open = true;
+  }
+
+  function reveal_clicked_target(event: MouseEvent): void {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link && link.pathname === location.pathname && link.origin === location.origin) reveal_target(link.hash);
+  }
+
+  for (const select of [type_select, scope_select, year_select]) select?.addEventListener('change', apply_filter);
+  reset_button?.addEventListener('click', () => {
+    clear_filter();
+    // The button disappears, so the focus moves to the first control.
+    type_select?.focus();
+  });
+  document.addEventListener('click', reveal_clicked_target);
+  window.addEventListener('hashchange', () => reveal_target(location.hash));
+  reveal_target(location.hash);
+</script>
+
+<style>
+  .filter {
+    display: none;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: var(--surface);
+  }
+
+  /* No layout shift and no dead controls: the browser decides before the script runs. */
+  @media (scripting: enabled) {
+    .filter {
+      display: grid;
+    }
+  }
+
+  label > span {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--gray);
+    font-weight: var(--weight-medium);
+  }
+
+  select {
+    width: 100%;
+    min-height: var(--touch-size);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--gray);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    min-height: var(--touch-size);
+  }
+
+  button {
+    min-height: var(--touch-size);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  @media (min-width: 26rem) {
+    .filter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .filter {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .result {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .filter {
+      grid-template-columns: repeat(3, minmax(0, 11rem)) minmax(0, 1fr);
+    }
+
+    .result {
+      grid-column: auto;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+type: journal
+scope: international
+number: 48
+title: Robust Topology Optimization of Piezoelectric Actuators under Uncertainties in Material Properties
+authors: [Seyyed Ali Latifi Rostami, Amin Kolahdooz, Hyoung Jun Lim, Hayoung Chung]
+family_names: [Latifi Rostami]
+corresponding: [Hayoung Chung]
+equal: []
+venue: Smart Materials and Structures
+venue_abbr: Smart Mater. Struct.
+year: 2025
+volume: 34
+pages: "055030"
+doi: 10.1088/1361-665x/addb15
+summary:
+abstract: >-
+  Actuators designed using piezoelectric materials are widely used in micro-robotic systems. Although
+  topology optimization (TO) is a systematic design approach with the potential to conceive a novel
+  piezoelectric actuator, the optimality of the design cannot be guaranteed unless the material
+  uncertainties resulting from complex fabrication are considered. Therefore, this study presents the
+  optimal design of a piezoelectric actuator and investigates the impact of uncertainties on the
+  designed layout. Specifically, this study introduces material uncertainties through Young’s modulus
+  and the piezoelectric coefficient individually and concurrently, thus facilitating a comprehensive
+  exploration of design robustness. The density-based TO method used in this study incorporates the
+  spatial distribution of material densities and polarities within the domain. To evaluate the
+  robustness of the results of the proposed method, a thorough comparison with the Monte Carlo method
+  results was conducted, revealing not only the robustness of the designed layouts but also enhanced
+  computational efficiency.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [design-optimization]

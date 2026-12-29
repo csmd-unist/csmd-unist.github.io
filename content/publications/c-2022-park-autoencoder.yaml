@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 25
+title: Feature analysis of topology optimized shapes with different objectivities using autoencoder
+authors: [Junhyeok Park, Hayoung Chung]
+venue: 한국멀티스케일학회
+year: 2022
+location: 더케이호텔, 서울
+date: 2022-12
+topics: [scientific-machine-learning, design-optimization]

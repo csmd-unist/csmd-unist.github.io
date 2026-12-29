@@ -1,0 +1,31 @@
+type: journal
+scope: international
+number: 29
+title: First principles study on Li metallic phase nucleation at grain boundaries in a lithium lanthanum titanium oxide (LLTO) solid electrolyte
+authors:
+  - Hyungjun Kim
+  - Patrick Conlin
+  - Matthew Edward Bergschneider
+  - Hayoung Chung
+  - Sung Youb Kim
+  - Suk Won Cha
+  - Maenghyo Cho
+  - Kyeongjae Cho
+corresponding: [Maenghyo Cho, Kyeongjae Cho]
+equal: []
+not_member: [Hyungjun Kim]
+venue: Journal of Materials Chemistry A
+venue_abbr: J. Mater. Chem. A
+year: 2023
+volume: 11
+pages: "2889-2898"
+doi: 10.1039/d2ta07950j
+summary:
+abstract: >-
+  Among various intergranular microstructures, pore spaces in SEs play a critical role in Li-metal
+  nucleation in SEs. To realize Li-metal nuclei-free inside the SE, removing pore spaces is essential
+  and a commonly applicable design strategy to all SEs.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: []

@@ -1,0 +1,111 @@
+---
+/** One numbered reference. It opens when there is an abstract or a figure. */
+import Citation from './Citation.astro';
+import PublicationDetails from './PublicationDetails.astro';
+import { get_text_lang } from '../pages/page_helpers.ts';
+import { is_expandable, list_remarks } from './publication_list.ts';
+import { format_citation_text } from '../../lib/citation.ts';
+import type { Publication } from '../../lib/site_data.ts';
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+const { id, data, number, citation, figure } = publication;
+const remarks = list_remarks(data).join(', ');
+const lang = get_text_lang(format_citation_text(citation));
+const number_text = number === null ? '' : `[${number}]`;
+---
+
+<li id={id}>
+  {
+    is_expandable(data, figure !== null) ? (
+      <details>
+        <summary class="row">
+          <span class="number">{number_text}</span>
+          <span class="reference" lang={lang}>
+            <Citation pieces={citation} />
+            {remarks && <span class="remarks" lang={get_text_lang(remarks)}>{remarks}</span>}
+          </span>
+          <span class="marker" />
+        </summary>
+        <PublicationDetails publication={publication} />
+      </details>
+    ) : (
+      <div class="row">
+        <span class="number">{number_text}</span>
+        <div class="reference" lang={lang}>
+          <Citation pieces={citation} />
+          {remarks && <span class="remarks" lang={get_text_lang(remarks)}>{remarks}</span>}
+          {data.summary && <p class="summary" lang={get_text_lang(data.summary)}>{data.summary}</p>}
+          {data.links.map(({ label, url }) => <a class="extra-link" href={url} lang={get_text_lang(label)}>{label}</a>)}
+        </div>
+      </div>
+    )
+  }
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  summary.row {
+    grid-template-columns: 2.75rem minmax(0, 1fr) var(--space-5);
+    min-height: var(--touch-size);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    background: var(--surface);
+  }
+
+  .number {
+    color: var(--gray);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reference {
+    max-width: 52rem;
+    overflow-wrap: anywhere;
+  }
+
+  .remarks {
+    display: block;
+    color: var(--gray);
+  }
+
+  .summary {
+    margin-top: var(--space-2);
+  }
+
+  .extra-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    margin-right: var(--space-4);
+  }
+
+  .marker {
+    width: 0.6rem;
+    height: 0.6rem;
+    margin: 0.45rem auto 0;
+    border-right: 2px solid var(--navy-mid);
+    border-bottom: 2px solid var(--navy-mid);
+    transform: rotate(45deg);
+  }
+
+  details[open] .marker {
+    margin-top: 0.75rem;
+    transform: rotate(-135deg);
+  }
+</style>

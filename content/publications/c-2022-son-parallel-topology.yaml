@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 24
+title: Large-scale parallel topology optimization based on FEniCSx
+authors: [Seung-wan Son, Hayoung Chung]
+venue: 한국멀티스케일학회
+year: 2022
+location: 더케이호텔, 서울
+date: 2022-12
+topics: [design-optimization]

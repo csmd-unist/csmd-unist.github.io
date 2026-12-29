@@ -1,0 +1,31 @@
+type: journal
+scope: international
+number: 28
+title: An ANN-assisted efficient enriched finite element method via the selective enrichment of moment fitting
+authors: [Semin Lee, Taehun Kang, Im Doo Jung, Wooseok Ji, Hayoung Chung]
+corresponding: [Hayoung Chung]
+equal: []
+venue: Engineering with Computers
+venue_abbr: Eng. Comput.
+year: 2023
+volume: 40
+pages: "105-127"
+doi: 10.1007/s00366-023-01785-z
+summary:
+abstract: >-
+  Enrichment techniques that employ nonconforming mesh are effective in modeling structures with
+  discontinuities because numerical issues regarding mesh quality are avoided. However, the accurate
+  integration of the bilinear and linear forms on the discretized domain, which is required in the
+  standard Galerkin-based finite element method, is computationally expensive due to the complexity of
+  the enriched basis function. In this paper, we present a fast and accurate alternative method of
+  numerical integration using nonlinear regression enabled by a multi-perceptron feedforward neural
+  network. The relationship between an implicitly represented geometry and the quadrature rule derived
+  from the moment fitting method is predicted by the neural network; the neural network-based
+  regression model circumvents complex computation and significantly reduces the overall online time
+  by avoiding expensive function evaluations. Through the selected numerical examples, we demonstrate
+  the efficiency and accuracy of the current method, as well as the flexibility of the trained network
+  to be used in different contexts.
+abstract_source: OpenAlex
+figure_alt:
+figure_source:
+topics: [scientific-machine-learning]

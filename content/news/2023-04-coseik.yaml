@@ -1,0 +1,22 @@
+title: 전산구조공학회 정기학술대회 참석 및 수상
+date: 2023-04-15
+categories: [conference, award]
+members: [semin-lee, taehun-kang, hayoung-chung, jeseung-moon, sanghyeon-park]
+body: |
+  2023년 한국전산구조공학회 정기학술대회에 참석하여 다음의 주제로 발표를 진행하였습니다.
+
+  본 학회 에서 이세민 학생이 다음의 논문으로 우수논문상을 수상하였고, 정하영 교수가 우수연구자상을 수상하였습니다. 축하합니다!
+
+  우수논문상
+
+  - 이세민, 강태훈, 정하영, “수정된 선택적 확장 기법을 이용한 불연속 요소의 효율적 해석”
+
+  학술대회 발표
+
+  - 문제승, 정하영, “Beam bond model을 이용한 이산요소법 기반의 고체 전산 모사”
+  - 이세민, 정하영, “액정의 상전이 거동을 예측하기 위한 PINN 개선법 제안”
+  - 박상현, 정하영, “Material Point Method의 응력을 고려한 위상최적설계”
+  - 정하영, Zongliang Du, “매끄럽지 않은 구성 모델이 고려된 열탄성 구조의 위상 최적화”
+images:
+  - file: 2023-04-coseik.jpg
+    alt: "Two award presentations at the 2023 COSEIK annual conference"

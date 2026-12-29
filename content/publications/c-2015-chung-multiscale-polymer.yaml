@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 19
+number_set: before-unist
+title: 멀티스케일 해석 기반 광반응 고분자 해석
+authors: [정하영, 윤정훈, 최준명, 조맹효]
+venue: 대한기계학회 CAE 및 응용역학부문 2015년도 춘계 학술대회, 대한기계학회
+year: 2015
+location: 제주
+date: 2015-04
+topics: [multiscale-multiphysics-analysis]

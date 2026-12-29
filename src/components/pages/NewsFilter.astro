@@ -1,0 +1,148 @@
+---
+/** Category and text search for the news. Hidden when JavaScript is off; the full list stays. */
+import { CATEGORY_LABELS, format_news_count } from './news_filter.ts';
+import { NEWS_CATEGORIES } from '../../schemas/news.ts';
+
+interface Props {
+  total: number;
+}
+
+const { total } = Astro.props;
+---
+
+<div class="filter" role="group" aria-label="Search news">
+  <label>
+    <span>Category</span>
+    <select data-news-category autocomplete="off">
+      <option value="">All categories</option>
+      {NEWS_CATEGORIES.map((category) => <option value={category}>{CATEGORY_LABELS[category]}</option>)}
+    </select>
+  </label>
+  <label>
+    <span>Search</span>
+    <input type="search" placeholder="Title, name, conference" autocomplete="off" data-news-query />
+  </label>
+  <div class="result">
+    <p role="status" data-news-status>{format_news_count(total, total)}</p>
+    <button type="button" data-news-reset hidden>Show all</button>
+  </div>
+</div>
+
+<script>
+  import { format_news_count, is_choosing, matches_news } from './news_filter.ts';
+
+  const category_select = document.querySelector<HTMLSelectElement>('[data-news-category]');
+  const query_input = document.querySelector<HTMLInputElement>('[data-news-query]');
+  const reset_button = document.querySelector<HTMLButtonElement>('[data-news-reset]');
+  const status = document.querySelector<HTMLElement>('[data-news-status]');
+  const items = [...document.querySelectorAll<HTMLElement>('.news-item')].map((element) => ({
+    element,
+    categories: element.dataset.categories ?? '',
+    text: `${element.textContent} ${element.dataset.names ?? ''}`,
+  }));
+  const years = [...document.querySelectorAll<HTMLElement>('[data-news-year]')];
+  const year_links = [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#year-"]')];
+
+  function apply_choice(): void {
+    const choice = { category: category_select?.value ?? '', query: query_input?.value ?? '' };
+    let shown = 0;
+    for (const item of items) {
+      item.element.hidden = !matches_news(choice, item);
+      if (!item.element.hidden) shown += 1;
+    }
+    for (const year of years) {
+      year.hidden = !year.querySelector('.news-item:not([hidden])');
+      const link = year_links.find(({ hash }) => hash === `#${year.id}`);
+      if (link?.parentElement) link.parentElement.hidden = year.hidden;
+    }
+    if (status) status.textContent = format_news_count(shown, items.length);
+    if (reset_button) reset_button.hidden = !is_choosing(choice);
+  }
+
+  function clear_choice(): void {
+    if (category_select) category_select.value = '';
+    if (query_input) query_input.value = '';
+    apply_choice();
+  }
+
+  /** A link to one entry, such as those on the home page, shows and opens it. */
+  function open_linked_entry(): void {
+    const entry = document.getElementById(location.hash.slice(1));
+    if (!entry?.matches('.news-item')) return;
+    if (entry.hidden) clear_choice();
+    const details = entry.querySelector('details');
+    if (details) details.open = true;
+  }
+
+  category_select?.addEventListener('change', apply_choice);
+  query_input?.addEventListener('input', apply_choice);
+  reset_button?.addEventListener('click', () => {
+    clear_choice();
+    // The button disappears, so the focus moves to the first control.
+    category_select?.focus();
+  });
+  window.addEventListener('hashchange', open_linked_entry);
+  open_linked_entry();
+</script>
+
+<style>
+  .filter {
+    display: none;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    background: var(--surface);
+  }
+
+  /* No dead controls: the browser decides before the script runs. */
+  @media (scripting: enabled) {
+    .filter {
+      display: grid;
+    }
+  }
+
+  label > span {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--gray);
+    font-weight: var(--weight-medium);
+  }
+
+  :is(select, input) {
+    width: 100%;
+    min-height: var(--touch-size);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--gray);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    min-height: var(--touch-size);
+  }
+
+  button {
+    min-height: var(--touch-size);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  @media (min-width: 48rem) {
+    .filter {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+
+    .result {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

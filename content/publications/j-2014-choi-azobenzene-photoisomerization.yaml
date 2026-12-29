@@ -1,0 +1,28 @@
+type: journal
+scope: international
+number: 2
+title: "Photoisomerization effect of the azobenzene chain on the opto-mechanical behavior of nematic polymer: A molecular dynamics study"
+authors: [Joonmyung Choi, Hayoung Chung, Jung-Hoon Yun, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: Applied Physics Letters
+venue_abbr: Appl. Phys. Lett.
+year: 2014
+volume: 105
+pages: 221906
+doi: 10.1063/1.4903247
+summary:
+abstract: >-
+  The opto-mechanical properties of a photo-responsive nematic polymer network (PRPN) are investigated
+  using molecular dynamics simulation. For the implementation of the trans-to-cis isomerization of azo
+  compounds, a switchable potential formalism for the N = N bond is applied to the crosslinked PRPN
+  unit cell model. During the light switch-on and heating-up simulations at a wide range of
+  temperatures, the scalar orientational order parameter for the mesogenic side group molecules, the
+  effective photo-induced strain of the bulk polymer network, and the opto-mechanical properties are
+  characterized. The correlation between the microstate which belongs to the molecular location and
+  the macroscopically observed photostrain is identified according to the isomerization ratio of the
+  diazene groups.
+abstract_source: Crossref
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

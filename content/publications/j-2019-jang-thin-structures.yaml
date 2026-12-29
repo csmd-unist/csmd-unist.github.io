@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 15
+title: Configuration Optimization for Thin Structures Using Level Set Method
+authors: [Gang-Won Jang, Sandilya Kambampati, Hayoung Chung, H. Alicia Kim]
+corresponding: []
+equal: []
+venue: Structural and Multidisciplinary Optimization
+venue_abbr: Struct. Multidisc. Optim.
+year: 2019
+volume: 59
+pages: "1881-1893"
+doi: 10.1007/s00158-019-02246-2
+summary:
+abstract: >-
+  Level set–based optimization for two-dimensional structural configurations with thin members is presented. A structural domain with thin thickness is defined as a narrow band region on the zero-level contour of the level set function. No additional constraints or penalty functional is required to enforce semi-uniformity in member thickness. Design velocity is calculated on the zero level set, not on domain boundaries, and extended to level set grids in the narrow band. For complicated structural layouts, multiple level set functions are employed. The effectiveness of the proposed method is verified by solving optimization problems of bar configurations. Since no thickness constraints are employed, structurally unfavorable distorted joints seen in other literature do not appear in the results.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [design-optimization]

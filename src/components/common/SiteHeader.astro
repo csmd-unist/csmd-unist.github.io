@@ -1,0 +1,48 @@
+---
+import MobileMenu from './MobileMenu.astro';
+import PrimaryNav from './PrimaryNav.astro';
+import { LAB_NAME, LAB_SHORT_NAME } from '../../lib/site_info.ts';
+
+interface Props {
+  current_path: string;
+}
+
+const { current_path } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label={`${LAB_SHORT_NAME}, ${LAB_NAME}, home`}>{LAB_SHORT_NAME}</a>
+    <PrimaryNav current_path={current_path} />
+    <MobileMenu current_path={current_path} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    color: var(--navy);
+    font-size: var(--text-large);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>

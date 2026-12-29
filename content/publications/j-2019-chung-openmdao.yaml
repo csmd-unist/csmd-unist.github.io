@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 14
+title: Topology Optimization in OpenMDAO
+authors: [Hayoung Chung, John T. Hwang, Justin S. Gray, H. Alicia Kim]
+corresponding: []
+equal: []
+venue: Structural and Multidisciplinary Optimization
+venue_abbr: Struct. Multidisc. Optim.
+year: 2019
+volume: 59
+pages: "1385-1400"
+doi: 10.1007/s00158-019-02209-7
+summary:
+abstract: >-
+  Recently, topology optimization has drawn interest from both industry and academia as the ideal design method for additive manufacturing. Topology optimization, however, has a high entry barrier as it requires substantial expertise and development effort. The typical numerical methods for topology optimization are tightly coupled with the corresponding computational mechanics method such as a finite element method and the algorithms are intrusive, requiring an extensive understanding. This paper presents a modular paradigm for topology optimization using OpenMDAO, an open-source computational framework for multidisciplinary design optimization. This provides more accessible topology optimization algorithms that can be non-intrusively modified and easily understood, making them suitable as educational and research tools. This also opens up further opportunities to explore topology optimization for multidisciplinary design problems. Two widely used topology optimization methods—the density-based and level-set methods—are formulated in this modular paradigm. It is demonstrated that the modular paradigm enhances the flexibility of the architecture, which is essential for extensibility.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [design-optimization]

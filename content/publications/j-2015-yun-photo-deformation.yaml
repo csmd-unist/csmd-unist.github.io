@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 6
+title: "Photo Deformation in Azobenzene Liquid-crystal Network: Multiscale Model Prediction and Its Validation"
+authors: [Jung-Hoon Yun, Chenzhe Li, Hayoung Chung, Joonmyung Choi, Maenghyo Cho]
+corresponding: []
+equal: []
+venue: Polymer
+venue_abbr:
+year: 2015
+volume: 75
+pages: "51-56"
+doi: 10.1016/j.polymer.2015.08.013
+summary:
+abstract: >-
+  Azobenzene liquid-crystal networks (LCNs) are well known for their photo-deformation, shrinking in UV light, and reverting to their original shape in visible light. Such reversible deformation is due to trans-cis photoisomerization of the azobenzene monomer, which disturbs well-aligned order of nematic LCN. In order to predict the photo-strain of azobenzene LCNs in multiple conditions (light intensity, polarization angle, and temperature), we propose using a density functional theory (DFT)-based modeling approach, which integrates stimulated Raman adiabatic passage calculations (STIRAP), non-linear Beer's law, and polymer physics. The model predicts that as the azobenzene ratio increases, the penetration depth of photo strain decreases, whereas the shrinkage ratio of the LCN in the unit cell increases. We identify that this opposite tendency of change is the reason why there is bending limit during the photo bending of azobenzene LCN ﬁlms when increasing the ratio of the azobenzene monomer, which was also measured in experimental data.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

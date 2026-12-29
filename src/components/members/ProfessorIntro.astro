@@ -1,0 +1,159 @@
+---
+/** Introduction of the professor at the top of /members/. */
+import ProtectedEmail from '../common/ProtectedEmail.astro';
+import RichText from '../common/RichText.astro';
+import HistoryList from './HistoryList.astro';
+import MemberPhoto from './MemberPhoto.astro';
+import TextList from './TextList.astro';
+import { get_display_name } from '../../lib/member_sections.ts';
+import { describe_counts, describe_status, get_second_name, get_text_lang } from './member_labels.ts';
+import type { Member } from '../../lib/site_data.ts';
+
+interface Props {
+  member: Member;
+}
+
+const { member } = Astro.props;
+const { data, email } = member;
+const name = get_display_name(data);
+const second_name = get_second_name(data);
+const counts = describe_counts(member.journal_count, member.conference_count);
+const histories = [
+  { title: 'Education', entries: data.education },
+  { title: 'Employment', entries: data.employment },
+].filter(({ entries }) => entries.length > 0);
+---
+
+<article class="professor">
+  <MemberPhoto member={member} alt="" width={288} is_first_view />
+  <div class="text">
+    <div>
+      <h3 lang={get_text_lang(name)}>{name}</h3>
+      {second_name && <p class="second-name" lang="ko">{second_name}</p>}
+      <p class="status">{describe_status(data)}</p>
+      {data.affiliation && <p>{data.affiliation}</p>}
+    </div>
+    {data.bio && <RichText source={data.bio} />}
+    {
+      data.topics.length > 0 && (
+        <div>
+          <h4>Research topics</h4>
+          <TextList items={data.topics} />
+        </div>
+      )
+    }
+    <div class="links">
+      <a class="profile-link" href={`/members/${member.id}/`}>Profile and publications</a>
+      {email && <ProtectedEmail email={email} owner={name} />}
+      {data.links.map(({ label, url }) => <a href={url}>{label}</a>)}
+    </div>
+    {counts && <p class="counts">{counts}</p>}
+  </div>
+  {
+    histories.length > 0 && (
+      <div class="histories">
+        {histories.map(({ title, entries }) => (
+          <div>
+            <h4>{title}</h4>
+            <HistoryList entries={entries} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .professor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  /* The photo stays below half of the first view in narrow windows. */
+  .professor > :global(.photo) {
+    width: 11rem;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  h3 {
+    font-size: var(--text-xlarge);
+  }
+
+  h4 {
+    margin-bottom: var(--space-2);
+  }
+
+  .second-name {
+    font-size: var(--text-medium);
+  }
+
+  .status {
+    margin-top: var(--space-2);
+    font-weight: var(--weight-medium);
+  }
+
+  .counts {
+    color: var(--gray);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: var(--touch-size);
+    overflow-wrap: anywhere;
+  }
+
+  .links .profile-link {
+    padding-inline: var(--space-5);
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .links .profile-link:hover {
+    background: var(--navy-mid);
+  }
+
+  .histories {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  @media (min-width: 44rem) {
+    .professor {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .professor > :global(.photo) {
+      width: auto;
+    }
+
+    .histories {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .professor {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: var(--space-6) var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+type: journal
+scope: international
+number: 39
+title: Finite deformation analysis of bi-modulus thermoelastic structures and its application in wrinkling prediction of membranes
+authors: [Xiaoqiang Ren, Zongliang Du, Hayoung Chung, Shan Tang, Yunhang Guo, Biaosong Chen, Xu Guo]
+corresponding: [Zongliang Du, Xu Guo]
+equal: []
+venue: Computer Methods in Applied Mechanics and Engineering
+venue_abbr: Comput. Methods Appl. Mech. Engrg.
+year: 2024
+volume: 427
+pages: 117034
+doi: 10.1016/j.cma.2024.117034
+summary:
+abstract: >-
+  Tension–compression asymmetry, thermal-mechanical coupling, and finite deformation effects are common characters of many biological materials and engineering structures. By introducing different elastic constants under tension and compression, a thermo-mechanical bi-modulus constitutive model and a subsequent efficient computational analysis framework are proposed in the finite deformation regime. After we validate the convergence, accuracy, and robustness of the algorithm, we investigate the mechanical behavior of human brain tissue under varying intracranial pressure and temperature. Furthermore, with the use of the proposed bi-modulus thermoelasticity model, the classic tension-field theory is regularized, and wrinkling region and its evolution in membranes under thermomechanical loads can be effectively predicted, as an alternative to the computationally intensive post-buckling analyses.
+abstract_source: Publisher (Zotero)
+figure_alt:
+figure_source:
+topics: [multiscale-multiphysics-analysis]

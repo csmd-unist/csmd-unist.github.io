@@ -1,0 +1,20 @@
+type: journal
+scope: domestic
+number: 2
+title: 수정된 선택적 확장 기법을 이용한 불연속 요소의 효율적 해석
+authors: [이세민, 강태훈, 정하영]
+corresponding: []
+equal: []
+venue: 한국전산구조공학회 논문집
+venue_abbr:
+year: 2022
+volume: 35
+pages: "267-275"
+doi: 10.7734/coseik.2022.35.5.267
+summary:
+abstract: >-
+  Using a nonconforming mesh in enrichment methods results in several numerical issues induced by discontinuities and singularities found within the solution spaces, including the computational overhead during integration. In this study, we present a novel enrichment technique based on the selective expansion technique of moment fitting (Düster and Allix, 2020). In particular, two modifications are proposed to address the inefficiency during the integration process. First, a feedforward artificial neural network is introduced to correlate the implicit functions and integration moments. Through numerical examples, it is shown that the efficiency of the method is greatly improved when compared with existing expansion techniques, whereas the solution accuracy is maintained. Additionally, the finite element and domain representation grids are separated, which in turn improves the solution accuracy even for coarse mesh conditions.
+abstract_source: Semantic Scholar
+figure_alt:
+figure_source:
+topics: []

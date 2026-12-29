@@ -1,0 +1,147 @@
+---
+/** Menu for narrow windows. <details> opens it even when JavaScript is off. */
+import { MENU_ITEMS, get_current_state } from '../../lib/navigation.ts';
+
+interface Props {
+  current_path: string;
+}
+
+const { current_path } = Astro.props;
+---
+
+<details class="mobile-menu" data-mobile-menu>
+  <summary>
+    <span class="label-open">Menu</span>
+    <span class="label-close">Close</span>
+  </summary>
+  <nav aria-label="Main">
+    <ul class="menu">
+      {
+        MENU_ITEMS.map(({ label, href, children }) => (
+          <li>
+            <a class="menu-link" href={href} aria-current={get_current_state(href, current_path)}>
+              {label}
+            </a>
+            {children.length > 0 && (
+              <ul class="submenu">
+                {children.map((child) => (
+                  <li>
+                    <a href={child.href} aria-current={get_current_state(child.href, current_path)}>
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  const toggle = menu?.querySelector('summary');
+
+  function close_on_escape(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    toggle?.focus();
+  }
+
+  // A link to a section of the same page does not load a new document.
+  function close_on_link(event: Event): void {
+    if (menu && event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  }
+
+  // The open menu covers the page, so the focus must not move on behind it.
+  // Without a new target (a click on plain text, another window) the menu stays open.
+  function close_on_focus_leaving(event: FocusEvent): void {
+    if (menu && event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+  }
+
+  menu?.addEventListener('keydown', close_on_escape);
+  menu?.addEventListener('focusout', close_on_focus_leaving);
+  menu?.addEventListener('click', close_on_link);
+</script>
+
+<style>
+  @media (min-width: 60rem) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-width: var(--touch-size);
+    min-height: var(--touch-size);
+    padding-inline: var(--space-4);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .label-close,
+  .mobile-menu[open] .label-open {
+    display: none;
+  }
+
+  .mobile-menu[open] .label-close {
+    display: inline;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    padding: var(--space-4) var(--page-gutter) var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--navy);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-size);
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  a:focus-visible {
+    outline-color: var(--accent);
+    outline-offset: -3px;
+  }
+
+  .menu-link {
+    font-size: var(--text-medium);
+    font-weight: var(--weight-bold);
+  }
+
+  .submenu {
+    padding-left: var(--space-4);
+  }
+</style>

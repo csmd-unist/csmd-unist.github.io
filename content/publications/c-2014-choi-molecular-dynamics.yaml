@@ -1,0 +1,11 @@
+type: conference
+scope: domestic
+number: 9
+number_set: before-unist
+title: 광변형 액정고분자 구조체의 기계적 거동에 대한 분자동역학 해석
+authors: [최준명, 윤정훈, 정하영, 조맹효]
+venue: 전산구조공학회 2014년도 춘계학술대회, 전산구조공학회
+year: 2014
+location: 경북대학교 글로벌센터, 대구
+date: 2014-04
+topics: [multiscale-multiphysics-analysis]

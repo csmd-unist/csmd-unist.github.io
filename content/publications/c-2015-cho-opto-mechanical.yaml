@@ -1,0 +1,10 @@
+type: conference
+scope: domestic
+number: 16
+number_set: before-unist
+title: Multiscale view to the opto-mechanical responses of liquid crystal polymer
+authors: [Maenghyo Cho, Hayoung Chung]
+venue: 7th Korea-Japan Workshop on Computational Mechanics, 전산구조공학회
+year: 2015
+date: 2015-04
+topics: [multiscale-multiphysics-analysis]
